@@ -1,0 +1,558 @@
+.nav-container {
+    display: flex;
+    height: 100%;
+    background: var(--bg-color);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.nav-sidebar {
+    width: 200px;
+    background: var(--card-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    border-radius: 20px 0 0 20px;
+}
+
+.nav-sidebar-header {
+    padding: 18px 16px 12px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-sidebar-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.nav-sidebar-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    line-height: 1;
+}
+
+.add-cat-btn {
+    background: var(--hover-bg);
+    border: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.add-cat-btn:hover {
+    background: var(--primary-color);
+    color: var(--on-ink);
+}
+
+.nav-cat-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.nav-cat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    margin-bottom: 4px;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.nav-cat-item:hover {
+    background: var(--hover-bg);
+    color: var(--primary-color);
+}
+
+/* 拖拽重排计划种类时，所有项保持非悬停状态（不触发 hover 高亮、也不填充拖拽背景） */
+.nav-cat-list.cat-dragging .nav-cat-item:hover,
+.nav-cat-item.dragging,
+.nav-cat-item.dragging:hover {
+    background: transparent;
+    color: var(--text-secondary);
+}
+
+.nav-cat-item.active {
+    background: var(--active-bg);
+    color: var(--primary-color);
+}
+body.dark-mode .nav-cat-item.active {
+    color: white;
+}
+
+.cat-icon {
+    font-size: 17px;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.cat-icon-img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.cat-name {
+    flex: 1;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.nav-tree-toggle {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 10px;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.nav-tree-toggle.placeholder {
+    cursor: default;
+}
+
+.nav-context-menu {
+    position: fixed;
+    z-index: 1200;
+    min-width: 116px;
+    padding: 6px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    box-shadow: 0 8px 24px var(--shadow-color);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.nav-context-menu-item {
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 13px;
+    line-height: 1;
+    border-radius: 7px;
+    padding: 8px 10px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-context-menu-item:not(.danger):hover {
+    background: var(--hover-bg);
+    color: var(--ink);
+}
+
+.nav-context-menu-item:not(.danger):hover svg {
+    color: var(--ink);
+}
+
+.nav-context-menu-item.danger {
+    color: #EE6A74;
+}
+
+.nav-context-menu-item.danger:hover {
+    color: #EE6A74;
+    background: color-mix(in srgb, #EE6A74 12%, transparent);
+}
+
+.nav-context-menu-item.danger svg {
+    color: #EE6A74;
+}
+
+.link-drag-handle:hover {
+    color: var(--ink);
+}
+
+.nav-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--bg-color);
+}
+
+.nav-main-header {
+    padding: 10px 20px;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-title-input {
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+    padding: 2px 6px;
+    outline: none;
+    color: var(--text-color);
+    min-width: 220px;
+    max-width: min(100%, 520px);
+}
+
+.nav-title-input:focus {
+    border-color: #94a3b889;
+    box-shadow: 0 0 0 2px color-mix(in srgb, #94a3b889 35%, transparent);
+}
+
+.nav-main-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.add-link-btn {
+    background: var(--hover-bg);
+    color: var(--text-secondary);
+    border: 1.5px dashed var(--border-color);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.add-link-btn:hover {
+    background: var(--primary-color);
+    color: var(--on-ink);
+    border-color: var(--primary-color);
+}
+
+.nav-select-path-btn {
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.nav-link-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--nav-cols, 4), minmax(0, 1fr));
+    grid-auto-rows: minmax(84px, auto);
+    grid-auto-flow: dense;
+    gap: 16px;
+}
+
+.nav-link-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 18px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--text-color);
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    position: relative;
+    box-shadow: 0 2px 10px var(--shadow-color);
+}
+
+.nav-link-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px var(--shadow-color);
+    border-color: var(--ink);
+}
+
+/* 正在拖拽调整卡片大小时，禁用悬停上浮与过渡动画，保证像素跟手无延迟/抖动 */
+.nav-link-card.resizing,
+.nav-link-card.resizing:hover {
+    transform: none !important;
+    transition: none !important;
+}
+
+/* 卡片右下角拖拽改大小手柄 */
+.nav-card-resize-handle {
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    width: 10px;
+    height: 10px;
+    cursor: nwse-resize;
+    z-index: 3;
+    opacity: 0;
+    border-right: 2px solid var(--text-secondary);
+    border-bottom: 2px solid var(--text-secondary);
+    border-bottom-right-radius: 10px;
+    transition: opacity 0.15s;
+}
+
+.nav-link-card:hover .nav-card-resize-handle,
+.nav-link-card.resizing .nav-card-resize-handle {
+    opacity: 0.65;
+}
+
+.nav-card-resize-handle:hover {
+    opacity: 1 !important;
+    border-color: var(--primary-color);
+}
+
+/* 列数控制 */
+.nav-grid-cols-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--hover-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 2px 4px;
+    font-size: 12px;
+}
+
+.nav-grid-cols-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-grid-cols-btn:hover:not(:disabled) {
+    background: var(--primary-color);
+    color: var(--on-ink);
+}
+
+.nav-grid-cols-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.nav-grid-cols-val {
+    min-width: 30px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-weight: 600;
+    user-select: none;
+}
+
+.link-drag-handle {
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.link-drag-handle:active {
+    cursor: grabbing;
+}
+
+.nav-link-card.dragging {
+    opacity: 0.55;
+}
+
+/* 拖拽卡片位置时跟随鼠标的半透明虚影（原卡片样式 + 透明度，无边框） */
+.nav-link-drag-ghost {
+    opacity: 0.55;
+    pointer-events: none;
+    margin: 0 !important;
+    border: none !important;
+    transition: none !important;
+}
+.nav-link-drag-ghost .link-actions,
+.nav-link-drag-ghost .link-drag-action {
+    display: none !important;
+}
+
+.nav-link-card.long-press-ready {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px var(--active-bg), 0 5px 20px var(--shadow-color);
+}
+
+.nav-link-card.drag-over-before {
+    border-left: 4px solid var(--primary-color);
+}
+
+.nav-link-card.drag-over-after {
+    border-right: 4px solid var(--primary-color);
+}
+
+.link-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--hover-bg);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.link-content {
+    flex: 1;
+    min-width: 0; /* Enable truncation */
+    text-align: left;
+}
+
+.link-title {
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 4px;
+    color: var(--text-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+}
+
+.nav-link-card:hover .link-title {
+    color: var(--primary-color);
+}
+
+.link-desc {
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    text-align: left;
+    /* Limit to 2 lines */
+    line-clamp: 2;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.link-actions,
+.link-drag-action {
+    position: absolute;
+    top: 10px;
+    display: none;
+    gap: 5px;
+    background: var(--card-bg);
+    padding: 2px;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px var(--shadow-color);
+}
+
+.link-actions {
+    right: 10px;
+}
+
+.link-drag-action {
+    left: 10px;
+}
+
+.nav-link-card:hover .link-actions,
+.nav-link-card:hover .link-drag-action {
+    display: flex;
+}
+
+.link-actions button,
+.link-drag-action button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 2px;
+    opacity: 0.6;
+    color: var(--text-color);
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.link-actions button:hover,
+.link-drag-action button:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* Specific styling for the draggable modal content in Navigation */
+.nav-container .modal-content:not(.task-plan-modal) {
+    width: 400px; /* Smaller width */
+    padding: 20px;
+    font-size: 14px; /* Smaller base font */
+}
+
+.nav-container .modal-content:not(.task-plan-modal) h2 {
+    font-size: 18px; /* Smaller title */
+    margin-bottom: 15px;
+}
+
+.nav-container .modal-content:not(.task-plan-modal) .form-group label {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.nav-container .modal-content:not(.task-plan-modal) .form-group input[type="text"],
+.nav-container .modal-content:not(.task-plan-modal) .form-group textarea {
+    padding: 8px; /* Compact padding */
+    font-size: 14px;
+}
+
+/* Kill Chromium/Electron autofill yellow highlight in nav modals — keep text black
+   (theme text color) and background consistent with other inputs. */
+.nav-container .modal-content input:-webkit-autofill,
+.nav-container .modal-content input:-webkit-autofill:hover,
+.nav-container .modal-content input:-webkit-autofill:focus,
+.nav-container .modal-content textarea:-webkit-autofill,
+.nav-container .modal-content textarea:-webkit-autofill:hover,
+.nav-container .modal-content textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--text-color);
+    -webkit-box-shadow: 0 0 0 1000px var(--input-bg) inset;
+    box-shadow: 0 0 0 1000px var(--input-bg) inset;
+    caret-color: var(--text-color);
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.nav-container .modal-content .form-group textarea {
+    border: 1.5px solid #e2e8f0;
+    box-shadow: none;
+}
+
+.nav-container .modal-content .form-group textarea:focus {
+    border-color: var(--ink);
+    box-shadow: none;
+}

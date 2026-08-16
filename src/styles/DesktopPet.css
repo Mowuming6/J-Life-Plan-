@@ -1,0 +1,492 @@
+.desktop-pet-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-width: 100px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    background: transparent;
+    overflow: visible;
+}
+
+.pet-avatar {
+    width: 130px;
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+    position: relative;
+}
+
+.pet-avatar:active {
+    cursor: grabbing;
+}
+
+/* 移动到电脑左边（左半屏）时水平翻转宠物；翻转外层，避免和各状态自身动画的 transform 冲突 */
+.desktop-pet-container.facing-left .pet-avatar-wrap {
+    transform: scaleX(-1);
+}
+
+.pet-sprite-emoji {
+    font-size: 84px;
+    filter: drop-shadow(0 8px 16px var(--shadow-color));
+    user-select: none;
+    animation: idleBounce 3s infinite ease-in-out;
+}
+
+/* Animations status machines mapping */
+@keyframes idleBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.02); }
+}
+
+@keyframes happyJump {
+    0%, 100% { transform: translateY(0) scaleY(1); }
+    30% { transform: scaleY(0.85); }
+    50% { transform: translateY(-24px) scaleY(1.05); }
+    70% { transform: scaleY(0.9); }
+}
+.pet-avatar.happy .pet-sprite-emoji {
+    animation: happyJump 0.6s ease infinite;
+}
+
+@keyframes sleepSway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+.pet-avatar.sleeping .pet-sprite-emoji {
+    animation: sleepSway 4s infinite ease-in-out;
+}
+
+@keyframes dragStruggle {
+    0%, 100% { transform: scale(1.05) rotate(-15deg); }
+    50% { transform: scale(1.05) rotate(15deg); }
+}
+.pet-avatar.dragged .pet-sprite-emoji {
+    animation: dragStruggle 0.15s infinite linear;
+}
+
+@keyframes eatingChew {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(0.92, 1.08); }
+}
+.pet-avatar.eating .pet-sprite-emoji {
+    animation: eatingChew 0.25s infinite ease-in-out;
+}
+
+/* Speech Bubble popup */
+.speech-bubble {
+    position: absolute;
+    /* 气泡最下边贴着宠物头顶；top 固定在预留区底部，气泡靠 transform 向上延伸 */
+    top: calc(var(--bubble-reserve-height, 0px) + var(--pet-pad-top, 8px) - 2px);
+    /* 水平居中对齐宠物（宠物在舞台正中），尾巴才能指向宠物头顶 */
+    left: 50%;
+    transform: translate(-50%, -100%);
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 10px 14px;
+    border-radius: 16px;
+    box-shadow: var(--popup-shadow);
+    font-size: 7.7px;
+    line-height: 1.35;
+    font-weight: 600;
+    color: var(--text-color);
+    max-width: calc(100% - 20px);
+    width: calc(100% - 20px);
+    text-align: left;
+    white-space: pre-wrap;
+    word-break: break-word;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1000;
+}
+
+/* 长内容限高，内部滚动查看。
+   注意：滚动必须放在内层，不能放 .speech-bubble 上，
+   否则 overflow 会把 ::after 尾巴三角（bottom:-6px 越界）裁掉 */
+.speech-bubble-content {
+    max-height: 150px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* 气泡内滚动条：窄条低调样式 */
+.speech-bubble-content::-webkit-scrollbar {
+    width: 5px;
+}
+.speech-bubble-content::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+.speech-bubble-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+body.dark-mode .speech-bubble-content::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+}
+
+body.dark-mode .speech-bubble {
+    background: var(--card-bg);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 6px solid var(--card-bg);
+}
+
+body.dark-mode .speech-bubble::after {
+    border-top-color: var(--card-bg);
+}
+
+/* 提醒模式下气泡右上角关闭按钮 */
+.speech-bubble-close {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    background: transparent;
+    border: none;
+    font-size: 11px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    z-index: 1;
+    user-select: none;
+}
+.speech-bubble-close:hover {
+    color: var(--accent-color);
+}
+body.dark-mode .speech-bubble-close {
+    color: var(--text-secondary);
+}
+body.dark-mode .speech-bubble-close:hover {
+    color: var(--accent-color);
+}
+
+/* 注意：气泡靠 translateX(-50%) 居中，动画的 transform 必须带上它，否则动画期间会跳到左侧 */
+@keyframes popIn {
+    from { transform: translate(-50%, -100%) scale(0.8) translateY(10px); opacity: 0; }
+    to { transform: translate(-50%, -100%) scale(1) translateY(0); opacity: 1; }
+}
+
+/* AI Configuration Panel inside Widget */
+.pet-config-card {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--popup-shadow);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    z-index: 2000;
+    color: var(--text-color);
+    animation: popIn 0.3s ease;
+}
+
+body.dark-mode .pet-config-card {
+    background: var(--card-bg);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+.pet-config-card h4 {
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 6px;
+}
+
+body.dark-mode .pet-config-card h4 {
+    border-bottom-color: var(--border-color);
+}
+
+.config-field {
+    margin-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.config-field label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+body.dark-mode .config-field label {
+    color: var(--text-secondary);
+}
+
+.config-field input, .config-field textarea {
+    padding: 6px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 11px;
+    background: var(--input-bg);
+    color: var(--text-color);
+    outline: none;
+    font-family: inherit;
+}
+
+body.dark-mode .config-field input, body.dark-mode .config-field textarea {
+    background: var(--input-bg);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+.config-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.config-btn {
+    flex: 1;
+    padding: 6px;
+    border: none;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.config-btn.cancel {
+    background: var(--hover-bg);
+    color: var(--text-secondary);
+}
+
+.config-btn.save {
+    background: var(--ink);
+    color: var(--on-ink);
+}
+
+
+.pet-stage {
+    position: relative;
+}
+
+.pet-main-stack {
+    position: absolute;
+    left: 0;
+    right: 0;
+    /* 宠物本体锚点：气泡出现时上方只增加 reserve，宠物随窗口一起下移但相对自身不被气泡挤压 */
+    top: var(--bubble-reserve-height, 0px);
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    padding: var(--pet-pad-top, 8px) 0 var(--pet-pad-bottom, 8px);
+}
+
+.pet-avatar-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+
+/* 底部输入浮条：不遮挡宠物，回复通过对话气泡呈现 */
+.pet-inline-chat {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    max-width: calc(100% - 20px);
+    bottom: 2px;   /* 越小越贴近窗口底部（往下移），减少与宠物重叠 */
+    z-index: 20;
+    display: flex;
+    align-items: flex-end; /* textarea 撑高时发送按钮贴底对齐 */
+    gap: 4px;
+    padding: 4px;  /* 内边距：影响整条输入栏的总高度 */
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--popup-shadow);
+    flex-shrink: 0;
+}
+
+body.dark-mode .pet-inline-chat {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+.pet-inline-chat-input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    padding: 5px 6px;
+    font-size: 7px;
+    line-height: 1.2;
+    color: var(--text-color);
+    background: var(--input-bg);
+    outline: none;
+    /* textarea 多行支持 */
+    resize: none;           /* 禁用手动拖拽角标，靠内容自动增高 */
+    overflow-y: auto;
+    max-height: 60px;       /* 约 4~5 行封顶，超出内部滚动 */
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+body.dark-mode .pet-inline-chat-input {
+    color: var(--text-color);
+    background: var(--input-bg);
+    border-color: var(--border-color);
+}
+body.dark-mode .pet-inline-chat-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.pet-inline-chat-send {
+    width: 20px;
+    height: 20px;
+    border-radius: 7px;
+    border: none;
+    background: var(--picker-selected-bg);
+    color: var(--picker-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: default;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+}
+
+.pet-inline-chat-send.enabled {
+    background: var(--ink);
+    color: var(--on-ink);
+    cursor: pointer;
+}
+
+.pet-inline-chat-send-icon {
+    width: 14px;
+    height: 14px;
+    display: block;
+    filter: grayscale(1) brightness(0.55);
+}
+
+.pet-inline-chat-send.enabled .pet-inline-chat-send-icon {
+    filter: brightness(0) invert(1);
+}
+
+/* Night mode: the send button sits on a light fill in both states
+   (white --ink when enabled, light-blue when idle), so the icon must always be dark */
+body.dark-mode .pet-inline-chat-send .pet-inline-chat-send-icon {
+    filter: brightness(0);
+}
+
+/* ===== 右键菜单：形象动作 ===== */
+.pet-context-menu {
+    width: 110px;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: var(--popup-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 11px;
+    color: var(--text-color);
+    user-select: none;
+}
+
+.pet-context-menu-title {
+    font-size: 10px;
+    font-weight: 700;
+    opacity: 0.55;
+    padding: 2px 6px 4px;
+}
+
+.pet-context-menu-scroll-area {
+    max-height: 160px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.pet-context-menu-scroll-area::-webkit-scrollbar {
+    width: 4px;
+}
+
+.pet-context-menu-scroll-area::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 2px;
+}
+
+.pet-context-menu-scroll-area::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.pet-context-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 11px;
+    text-align: center;
+    padding: 6px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.12s ease;
+}
+
+.pet-context-menu-trigger {
+    font-size: 9px;
+    opacity: 0.45;
+    margin-left: 6px;
+}
+
+.pet-context-menu-item:hover {
+    background: var(--hover-bg);
+}
+
+.pet-context-menu-divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 4px 2px;
+}
+
+/* 最底部关闭按钮：警示色 */
+.pet-context-menu-close {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+.pet-context-menu-close:hover {
+    background: color-mix(in srgb, var(--accent-color) 14%, transparent);
+}
+
+body.dark-mode .pet-context-menu-close {
+    color: var(--accent-color);
+}

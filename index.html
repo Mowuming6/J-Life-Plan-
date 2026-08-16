@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>J人养成计划</title>
+    <script>
+      // Mark popup windows (widget/pet/timer/alert) so their CSS can scope transparent backgrounds
+      if (window.location.hash) document.documentElement.classList.add('is-popup-window');
+      // Apply dark mode immediately before React mounts.
+      // 注意：此脚本在 <head> 中执行，此时 document.body 尚不存在，
+      // 因此只能给 <html> 加类；body 的 dark-mode 由 React 挂载后补加
+      //（主窗 App.tsx、宠物浮窗 DesktopPet 的主题 effect），避免 document.body 为 null 报错。
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-mode');
+        // Only set solid bg on main window; popup windows stay transparent
+        if (!window.location.hash) document.documentElement.style.backgroundColor = '#1C1930';
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

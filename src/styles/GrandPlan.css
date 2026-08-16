@@ -1,0 +1,4833 @@
+:root {
+    --gp-linked-task-progress-fill: var(--ink);
+    --gp-linked-task-progress-track: var(--border-color);
+}
+
+.grand-plan-container {
+    display: flex;
+    height: 100%;
+    background: var(--bg-color);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.gp-sidebar {
+    width: 200px;
+    background: var(--card-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    border-radius: 20px 0 0 20px;
+}
+
+.gp-sidebar-header {
+    padding: 18px 16px 12px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.gp-sidebar-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.gp-sidebar-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    line-height: 1;
+}
+
+.gp-add-btn {
+    background: var(--hover-bg);
+    color: var(--text-secondary);
+    border: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.gp-add-btn:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* 黑夜模式：悬停时加号用根里的黑（--ink 在黑夜被翻成白，故用固定 #000000），底色调亮让黑字可读 */
+body.dark-mode .gp-add-btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+    color: #000000;
+}
+
+.gp-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.gp-item {
+    padding: 11px 13px;
+    border-radius: 10px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    border: 1px solid transparent;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+    font-weight: 600;
+}
+
+.gp-item:hover {
+    background: var(--hover-bg);
+    color: var(--primary-color);
+}
+
+.gp-item.active {
+    background: var(--active-bg);
+    color: var(--primary-color);
+}
+
+body.dark-mode .gp-item {
+    color: var(--text-secondary);
+}
+
+body.dark-mode .gp-item:hover {
+    color: var(--primary-color);
+}
+
+body.dark-mode .gp-item.active {
+    color: white;
+}
+
+.gp-item-icon {
+    font-size: 17px;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.gp-item-icon-img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.gp-item-title {
+    flex: 1;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gp-tree-toggle {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 10px;
+    color: inherit;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.gp-tree-toggle.placeholder {
+    cursor: default;
+}
+
+.gp-context-menu {
+    position: fixed;
+    z-index: 1200;
+    min-width: 116px;
+    padding: 6px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    box-shadow: 0 8px 24px var(--shadow-color);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.gp-context-menu-item {
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 13px;
+    line-height: 1;
+    border-radius: 7px;
+    padding: 8px 10px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.gp-context-menu-item:not(.danger):hover {
+    background: var(--hover-bg);
+    color: var(--ink);
+}
+
+.gp-context-menu-item:not(.danger):hover svg {
+    color: var(--ink);
+}
+
+.gp-context-menu-item.danger {
+    color: #EE6A74;
+}
+
+.gp-context-menu-item.danger:hover {
+    color: #EE6A74;
+    background: color-mix(in srgb, #EE6A74 12%, transparent);
+}
+
+.gp-context-menu-item.danger svg {
+    color: #EE6A74;
+}
+
+.gp-title-input {
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+    padding: 2px 6px;
+    outline: none;
+    color: var(--text-color);
+}
+
+.gp-title-input:focus {
+    border-color: #94a3b889;
+    box-shadow: 0 0 0 2px color-mix(in srgb, #94a3b889 35%, transparent);
+}
+
+.gp-export-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.gp-export-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* Main Area */
+.gp-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+.gp-toolbar {
+    padding: 13px 20px;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.gp-toolbar input {
+    color: var(--text-color);
+}
+
+body.dark-mode .gp-toolbar input {
+    color: #eee;
+}
+
+.gp-canvas {
+    flex: 1;
+    overflow: hidden; /* Hide native scrollbars for custom pan */
+    padding: 0; /* Remove padding as we use transform */
+    position: relative;
+    background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+    background-size: 20px 20px;
+    cursor: grab;
+    background-color: var(--bg-color);
+}
+
+.gp-canvas:active {
+    cursor: grabbing;
+}
+
+.canvas-content-wrapper {
+    padding: 100px; /* Initial padding for content */
+    display: inline-block; /* Allow it to fit content size */
+    min-width: 100%;
+    min-height: 100%;
+    transform-origin: 0 0;
+    transition: transform 0.05s linear; /* Smooth drag */
+}
+
+/* Tree Node Styles */
+.node-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+/* Common Node Content */
+.node-content {
+    background: var(--card-bg);
+    padding: 10px 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px var(--shadow-color);
+    border: 2px solid var(--primary-color);
+    min-width: 120px;
+    max-width: none;
+    width: max-content;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    transition: all 0.2s;
+    margin: 10px; /* Spacing between nodes */
+    color: #243142; /* 节点字体颜色固定，不随黑白模式变化；用户设置的文字色以内联样式覆盖 */
+}
+
+html.dark-mode .node-content,
+body.dark-mode .node-content {
+    background-color: #2d3167;
+    border-color: #4f46e5;
+}
+
+.node-content:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(var(--ink-rgb), 0.18);
+}
+
+html.dark-mode .node-content:hover,
+body.dark-mode .node-content:hover {
+    box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.28);
+}
+
+/* Selected node glow effect（白天保持原样） */
+.node-content.selected {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 0px var(--primary-color), 0 0 10px rgba(149, 152, 158, 0.4), 0 8px 10px rgba(168, 173, 181, 0.3);
+    z-index: 10;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 黑夜模式：选中节点发光为白色，边框保留节点原本颜色 */
+body.dark-mode .node-content.selected {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95), 0 0 22px rgba(255, 255, 255, 0.55), 0 8px 25px rgba(255, 255, 255, 0.35);
+}
+
+.node-content.nav-focus:not(.node-clip-shape) {
+    outline: 2px dashed var(--primary-color);
+    outline-offset: 2px;
+    opacity: 1;
+}
+
+.node-content.nav-focus.node-clip-shape {
+    opacity: 1;
+}
+
+.node-content.multi-selected {
+    box-shadow: 0 0 0 2px var(--primary-color), 0 0 10px rgba(59, 130, 246, 0.25);
+    z-index: 5;
+    opacity: 0.88;
+}
+
+/* 黑夜模式：多选节点发光为白色，边框保留节点原本颜色 */
+body.dark-mode .node-content.multi-selected {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 0 12px rgba(255, 255, 255, 0.4);
+}
+
+/* Special polygon shapes are drawn with SVG so the border follows the real edge. */
+.node-content.node-clip-shape {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.node-content.node-clip-shape .node-shape-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.node-content.node-clip-shape:hover .node-shape-svg {
+    filter: drop-shadow(0 8px 22px rgba(var(--ink-rgb), 0.18));
+}
+
+html.dark-mode .node-content.node-clip-shape:hover .node-shape-svg,
+body.dark-mode .node-content.node-clip-shape:hover .node-shape-svg {
+    filter: drop-shadow(0 8px 24px rgba(var(--ink-rgb), 0.28));
+}
+
+.node-content.node-clip-shape.selected .node-shape-svg {
+    filter: drop-shadow(0 0 10px rgba(149, 152, 158, 0.4)) drop-shadow(0 8px 10px rgba(168, 173, 181, 0.3));
+}
+
+body.dark-mode .node-content.node-clip-shape.selected .node-shape-svg {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 18px rgba(255, 255, 255, 0.45));
+}
+
+.node-input {
+    border: none;
+    background: transparent;
+    text-align: center;
+    min-width: 50px;
+    outline: none;
+    font-size: 14px;
+    resize: none;
+    overflow: visible;
+    font-family: inherit;
+    line-height: 1.5;
+    display: block;
+    min-height: 20px;
+    white-space: pre;
+    color: inherit; /* 跟随 .node-content 的主题文字色（深色 #f8fafc / 浅色 var(--text-color)），并继承用户设置的文字色 */
+}
+
+.node-actions {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    display: none;
+    gap: 5px;
+    z-index: 10;
+}
+
+.node-content:hover .node-actions {
+    display: flex;
+}
+
+.node-btn {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+    box-sizing: border-box;
+}
+
+.color-btn { background: #4BB4EA; font-size: 10px; }
+.attachment-btn { background: #FCC959; }
+.add-child-btn { background: #88B64D; }
+.copy-node-btn { background: #88B64D; }
+.delete-node-btn { background: #EE6A74; }
+
+.drag-handle {
+    width: 20px;
+    height: 20px;
+    background: #cbd5e1;
+    border-radius: 50%;
+    color: white;
+    font-size: 14px;
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+/* Color Picker */
+.color-picker-popover {
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    gap: 5px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    z-index: 2147483647; /* 高于行列重排/缩放把手 */
+    width: max-content;
+}
+
+body.dark-mode .color-picker-popover {
+    background: #25294C;
+    border-color: #3b354b;
+}
+
+body.dark-mode .color-picker-popover div {
+    color: #ccc !important; /* Force labels to be light in dark mode */
+}
+
+.color-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+body.dark-mode .color-swatch[style*="background: #ffffff"] {
+    border: 1px solid #aaa !important; /* Make white swatch visible in dark mode */
+}
+
+.color-swatch:hover {
+    transform: scale(1.1);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* ==========================================================================
+   VIEW: TREE (Horizontal Mind Map) - Elegant Curved Connectors (Gold Standard)
+   ========================================================================== */
+
+.view-tree .node-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: relative;
+}
+
+.view-tree .children-container {
+    display: flex;
+    flex-direction: column;
+    margin-left: 40px; /* Precise padding gap for lines */
+    position: relative;
+}
+
+/* Parent trunk line from Parent Node to the Children Container's left boundary */
+.view-tree .children-container::before {
+    content: '';
+    position: absolute;
+    left: -40px;
+    top: 50%;
+    width: 20px;
+    height: 2px;
+    background: var(--node-line-color, var(--line-color)) !important;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+/* 1. Base horizontal connector line for middle sibling child nodes */
+.view-tree .children-container > .node-wrapper::before {
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: 50%;
+    width: 20px;
+    height: 2px;
+    background: var(--node-line-color, var(--line-color)) !important;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+/* 2. Base vertical spine (Bus line) for all children to merge seamlessly */
+.view-tree .children-container > .node-wrapper::after {
+    content: '';
+    position: absolute;
+    left: -20px;
+    width: 2px;
+    background: var(--node-line-color, var(--line-color)) !important;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+}
+
+/* 3. First Child: Vertical line starts at card center (50%) and curves LEFT (┌ Shape) */
+.view-tree .children-container > .node-wrapper:first-child::after {
+    top: 50%;
+    bottom: 0;
+    width: 20px;
+    left: -20px;
+    background: transparent !important;
+    border-left: 2px solid var(--node-line-color, var(--line-color)) !important;
+    border-top: 2px solid var(--node-line-color, var(--line-color)) !important;
+    border-top-left-radius: 12px !important;
+    border-bottom: none !important;
+    border-right: none !important;
+}
+
+/* 4. Last Child: Vertical line ends at card center (50%) and curves LEFT (└ Shape) */
+.view-tree .children-container > .node-wrapper:last-child::after {
+    top: 0;
+    bottom: 50%;
+    width: 20px;
+    left: -20px;
+    background: transparent !important;
+    border-left: 2px solid var(--node-line-color, var(--line-color)) !important;
+    border-bottom: 2px solid var(--node-line-color, var(--line-color)) !important;
+    border-bottom-left-radius: 12px !important;
+    border-top: none !important;
+    border-right: none !important;
+}
+
+/* 5. Hide horizontal connectors (before) on first and last child to prevent double overlapping lines */
+.view-tree .children-container > .node-wrapper:first-child::before,
+.view-tree .children-container > .node-wrapper:last-child::before {
+    display: none !important;
+}
+
+/* 6. Only Child: Completely hide vertical lines, leaving only a direct horizontal line */
+.view-tree .children-container > .node-wrapper:only-child::after {
+    display: none !important;
+}
+.view-tree .children-container > .node-wrapper:only-child::before {
+    display: block !important;
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: 50%;
+    width: 20px;
+    height: 2px;
+    background: var(--node-line-color, var(--line-color)) !important;
+    transform: translateY(-50%);
+    border: none !important;
+    border-radius: 0 !important;
+}
+
+/* 7. Hide all old card-level overrides that were causing catastrophic visual gaps */
+.view-tree .children-container > .node-wrapper > .node-content::before,
+.view-tree .children-container > .node-wrapper > .node-content::after {
+    display: none !important;
+}
+
+
+/* ==========================================================================
+   VIEW: VERTICAL (Timeline / Org Chart)
+   ========================================================================== */
+
+.view-vertical .node-wrapper {
+    flex-direction: column;
+}
+
+.view-vertical .children-container {
+    display: flex;
+    flex-direction: row;
+    margin-top: 40px; /* Space for lines */
+    margin-left: 0;
+    position: relative;
+    align-items: flex-start; /* Align children to top */
+}
+
+/* Parent Connector (Vertical line from Parent to Horizontal Bus) */
+.view-vertical .children-container::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    width: 2px;
+    height: 20px; /* Precise align to match rounded borders */
+    background: var(--node-line-color, var(--line-color));
+    transform: translateX(-50%);
+}
+
+/* Child Connector (Vertical line from Horizontal Bus to Child) */
+.view-vertical .children-container > .node-wrapper::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    width: 2px;
+    height: 20px;
+    background: var(--node-line-color, var(--line-color));
+    transform: translateX(-50%);
+}
+
+/* Hide standard straight lines for first and last children in vertical view to avoid overlapping */
+.view-vertical .children-container > .node-wrapper:first-child::before,
+.view-vertical .children-container > .node-wrapper:last-child::before {
+    display: none;
+}
+
+/* Horizontal Bus (The horizontal line segment for this child) */
+.view-vertical .children-container > .node-wrapper::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    height: 2px;
+    background: var(--node-line-color, var(--line-color));
+    /* By default, span full width */
+    left: 0;
+    right: 0;
+}
+
+/* First Child: Line starts from center (50%) going right */
+.view-vertical .children-container > .node-wrapper:first-child::after {
+    left: 50%;
+}
+
+/* Last Child: Line ends at center (50%) coming from left */
+.view-vertical .children-container > .node-wrapper:last-child::after {
+    right: 50%;
+}
+
+/* Rounded Corners - Custom SVG-style curves in CSS */
+.view-vertical .children-container > .node-wrapper:first-child::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    width: 50%;
+    height: 20px;
+    background: transparent;
+    border-top: 2px solid var(--node-line-color, var(--line-color));
+    border-left: 2px solid var(--node-line-color, var(--line-color));
+    border-top-left-radius: 12px;
+}
+
+.view-vertical .children-container > .node-wrapper:last-child::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 50%;
+    height: 20px;
+    background: transparent;
+    border-top: 2px solid var(--node-line-color, var(--line-color));
+    border-right: 2px solid var(--node-line-color, var(--line-color));
+    border-top-right-radius: 12px;
+}
+
+.view-vertical .children-container > .node-wrapper:only-child::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    width: 2px;
+    height: 20px;
+    background: var(--node-line-color, var(--line-color));
+    border: none;
+    border-radius: 0;
+}
+
+
+.view-tree .children-container.side-left {
+    margin-left: 0;
+    margin-right: 40px;
+}
+
+.view-tree .children-container.side-left::before {
+    left: auto;
+    right: -40px;
+}
+
+.view-tree .children-container.side-left > .node-wrapper::before {
+    left: auto;
+    right: -20px;
+}
+
+.view-tree .children-container.side-left > .node-wrapper::after {
+    left: auto;
+    right: -20px;
+}
+
+.view-tree .children-container.side-left > .node-wrapper:first-child::after {
+    left: auto;
+    right: -20px;
+    border-left: none !important;
+    border-right: 2px solid var(--node-line-color, var(--line-color)) !important;
+    border-top: 2px solid var(--node-line-color, var(--line-color)) !important;
+    border-top-right-radius: 12px !important;
+    border-top-left-radius: 0 !important;
+    border-bottom: none !important;
+}
+
+.view-tree .children-container.side-left > .node-wrapper:last-child::after {
+    left: auto;
+    right: -20px;
+    border-left: none !important;
+    border-right: 2px solid var(--node-line-color, var(--line-color)) !important;
+    border-bottom: 2px solid var(--node-line-color, var(--line-color)) !important;
+    border-bottom-right-radius: 12px !important;
+    border-bottom-left-radius: 0 !important;
+    border-top: none !important;
+}
+
+.view-tree .children-container.side-left > .node-wrapper:only-child::before {
+    left: auto;
+    right: -20px;
+}
+
+.view-tree .node-wrapper-left {
+    flex-direction: row-reverse;
+}
+
+.node-wrapper-left > .node-content .node-actions {
+    right: auto;
+    left: -10px;
+}
+
+.node-wrapper-left > .node-content .node-quick-add-btn {
+    left: auto !important;
+    right: calc(100% + 12px) !important;
+}
+
+/* ==========================================================================
+   Vertical mode: left-side (above-root) nodes expand upward
+   ========================================================================== */
+
+/* Each above-root node-wrapper expands children upward */
+.view-vertical .node-wrapper-left {
+    flex-direction: column-reverse;
+}
+
+/* Children-container inside an above-root node: space below (toward root), not above */
+.view-vertical .node-wrapper-left > .children-container {
+    margin-top: 0;
+    margin-bottom: 40px;
+}
+
+/* Trunk connector: extends below the container toward the node-content */
+.view-vertical .node-wrapper-left > .children-container::before {
+    top: auto;
+    bottom: -40px;
+}
+
+/* Above-root outer container (side-left): space below, nodes pinned to bottom (close to root) */
+.view-vertical .children-container.side-left {
+    margin-top: 0;
+    margin-bottom: 40px;
+    align-items: flex-end;
+}
+
+/* Trunk connector from outer container down to root */
+.view-vertical .children-container.side-left::before {
+    top: auto;
+    bottom: -40px;
+}
+
+/* Hide vertical connectors for first/last children (bus handles it) */
+.view-vertical .children-container.side-left > .node-wrapper:first-child::before,
+.view-vertical .children-container.side-left > .node-wrapper:last-child::before {
+    display: none;
+}
+
+/* Horizontal bus: at bottom of each node-wrapper (between node and root direction) */
+.view-vertical .children-container.side-left > .node-wrapper::before {
+    top: auto;
+    bottom: -20px;
+}
+
+.view-vertical .children-container.side-left > .node-wrapper::after {
+    top: auto;
+    bottom: -20px;
+}
+
+/* First child: bottom-left corner (└) */
+.view-vertical .children-container.side-left > .node-wrapper:first-child::after {
+    content: '';
+    position: absolute;
+    top: auto;
+    bottom: -20px;
+    left: 50%;
+    width: 50%;
+    height: 20px;
+    background: transparent;
+    border-top: none;
+    border-bottom: 2px solid var(--node-line-color, var(--line-color));
+    border-left: 2px solid var(--node-line-color, var(--line-color));
+    border-bottom-left-radius: 12px;
+    border-top-left-radius: 0;
+    border-right: none;
+}
+
+/* Last child: bottom-right corner (┘) */
+.view-vertical .children-container.side-left > .node-wrapper:last-child::after {
+    content: '';
+    position: absolute;
+    top: auto;
+    bottom: -20px;
+    left: 0;
+    width: 50%;
+    height: 20px;
+    background: transparent;
+    border-top: none;
+    border-bottom: 2px solid var(--node-line-color, var(--line-color));
+    border-right: 2px solid var(--node-line-color, var(--line-color));
+    border-bottom-right-radius: 12px;
+    border-top-right-radius: 0;
+    border-left: none;
+}
+
+/* Only child: straight connector down to root */
+.view-vertical .children-container.side-left > .node-wrapper:only-child::after {
+    content: '';
+    position: absolute;
+    top: auto;
+    bottom: -20px;
+    left: 50%;
+    width: 2px;
+    height: 20px;
+    background: var(--node-line-color, var(--line-color));
+    border: none;
+    border-radius: 0;
+}
+
+/* Timeline fishbone view */
+.gp-canvas.view-timeline-axis {
+    overflow: hidden;
+    cursor: grab;
+}
+
+.gp-fishbone-canvas {
+    color: var(--text-color);
+    background: transparent;
+}
+
+.gp-fishbone-axis {
+    position: absolute;
+    box-shadow: none;
+    z-index: 1;
+    cursor: pointer;
+}
+
+.gp-axis-style-popover {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    padding: 12px;
+    min-width: 180px;
+    z-index: 5000;
+}
+
+body.dark-mode .gp-axis-style-popover {
+    background: #1e2340;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.gp-axis-style-popover button {
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    background: transparent;
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 10px;
+}
+
+.gp-axis-style-popover button.active {
+    border-color: var(--primary-color);
+    background: var(--active-bg);
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.gp-axis-style-popover .gp-axis-color-btn {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+}
+
+.gp-fishbone-empty {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0.42;
+    font-size: 14px;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.gp-fishbone-node {
+    width: max-content;
+    user-select: none;
+}
+
+.gp-fishbone-node.is-selected {
+    z-index: 3000 !important;
+}
+
+.gp-fishbone-node .node-content {
+    margin: 0;
+    transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s, background 0.18s;
+}
+
+.gp-fishbone-node:not(.is-selected):hover .node-content {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(var(--ink-rgb), 0.18);
+}
+
+html.dark-mode .gp-fishbone-node:not(.is-selected):hover .node-content,
+body.dark-mode .gp-fishbone-node:not(.is-selected):hover .node-content {
+    box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.28);
+}
+
+.gp-fishbone-node.is-selected .node-content {
+    box-shadow: 0 0 0 0px var(--primary-color), 0 0 10px rgba(149, 152, 158, 0.4), 0 8px 10px rgba(168, 173, 181, 0.3);
+}
+
+.gp-fishbone-node.is-keyboard-focused .node-content:not(.node-clip-shape) {
+    outline: 2px dashed var(--primary-color);
+    outline-offset: 4px;
+    opacity: 1;
+}
+
+.gp-fishbone-node.is-keyboard-focused .node-content.node-clip-shape {
+    opacity: 1;
+}
+
+body.dark-mode .gp-fishbone-node.is-selected .node-content {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95), 0 0 22px rgba(255, 255, 255, 0.55), 0 8px 25px rgba(255, 255, 255, 0.35);
+}
+
+.gp-fishbone-node.is-dragging .node-content {
+    opacity: 0.88;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+.gp-fishbone-node .node-actions {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.gp-fishbone-node:hover .node-actions,
+.gp-fishbone-node.is-selected .node-actions {
+    opacity: 1;
+    visibility: visible;
+}
+
+.gp-fishbone-bone {
+    position: absolute;
+    z-index: 0;
+    pointer-events: auto;
+}
+
+.gp-fishbone-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    border: 3px solid var(--bg-color);
+    box-shadow: 0 0 0 1px var(--border-color);
+    transform: translateX(-50%);
+    z-index: 3;
+    pointer-events: none;
+}
+
+.gp-fishbone-add-btn {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: var(--on-ink);
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    z-index: 50;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.gp-fishbone-add-btn:hover {
+    transform: scale(1.14);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.24);
+}
+
+body.dark-mode .gp-fishbone-add-btn {
+    background: rgba(255, 255, 255, 0.92);
+    color: #000000;
+}
+
+.gp-fishbone-toolbar {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+    padding: 2px 4px;
+    z-index: 5001;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    white-space: nowrap;
+    user-select: none;
+}
+
+body.dark-mode .gp-fishbone-toolbar {
+    background: #1e2340;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.gp-timeline-color-panel,
+.gp-timeline-size-panel {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 92px;
+    padding: 7px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+    z-index: 120;
+}
+
+.gp-timeline-color-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    cursor: pointer;
+    flex-shrink: 0;
+    border: 1.5px solid rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.gp-timeline-color-swatch span {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom right, transparent calc(50% - 0.8px), #e74c3c, #e74c3c calc(50% + 0.8px), transparent calc(50% + 1.6px));
+}
+
+.gp-timeline-size-panel div {
+    padding: 5px 12px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--text-color);
+}
+
+.gp-timeline-size-panel div:hover,
+.gp-timeline-size-panel div.active {
+    background: var(--active-bg);
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* Gantt and schedule table views */
+.gp-canvas.view-gantt,
+.gp-canvas.view-table {
+    overflow: hidden;
+    cursor: default;
+    background-color: var(--bg-color);
+}
+
+.gp-canvas.view-gantt {
+    overflow: hidden;
+}
+
+.gp-canvas.view-gantt:active,
+.gp-canvas.view-table:active {
+    cursor: default;
+}
+
+.gp-canvas.view-gantt .canvas-content-wrapper,
+.gp-canvas.view-table .canvas-content-wrapper {
+    padding: 24px;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    transition: transform 0.05s linear;
+    box-sizing: border-box;
+}
+
+.gp-gantt-container {
+    position: relative;
+    display: flex;
+    width: max-content;
+    max-width: none;
+    height: max-content;
+    min-height: 0;
+    color: var(--text-color);
+    border: none;
+    border-radius: 14px;
+    overflow: visible;
+    isolation: isolate;
+    background: var(--card-bg);
+    box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.08);
+}
+
+.gp-gantt-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    pointer-events: none;
+    z-index: 2147483645;
+}
+
+.gp-gantt-left {
+    background: var(--input-bg);
+    position: relative;
+    z-index: 10000;
+    border-top-left-radius: 14px;
+    border-bottom-left-radius: 14px;
+    overflow: visible;
+}
+
+/* 时间表格视图：隐藏固定行头与左上角单元格，仅保留顶部列头 */
+.gp-gantt-container.is-table-view .gp-gantt-left,
+.gp-gantt-container.is-table-view .gp-gantt-left-border-line {
+    display: none;
+}
+
+.gp-gantt-left-border-line,
+.gp-gantt-header-bottom-line {
+    position: absolute;
+    background: var(--ink);
+    pointer-events: none;
+    z-index: 10001;
+}
+
+.gp-gantt-left-border-line {
+    width: 2px;
+}
+
+.gp-gantt-header-bottom-line {
+    height: 2px;
+}
+
+.gp-gantt-right {
+    flex: none;
+    overflow: visible;
+    background: var(--card-bg);
+    border-top-right-radius: 14px;
+    border-bottom-right-radius: 14px;
+}
+
+.gp-gantt-timeline {
+    position: relative;
+    min-width: 0;
+    border-top-right-radius: 14px;
+    border-bottom-right-radius: 14px;
+    overflow: visible;
+}
+
+.gp-gantt-header,
+.gp-gantt-col-header {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    border-bottom: 1px solid var(--ink);
+    background: var(--input-bg);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.gp-gantt-header,
+.gp-gantt-header-row {
+    border-bottom: none;
+}
+
+.gp-gantt-name-header {
+    padding: 0 12px;
+    z-index: 10001;
+    border-top-left-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-weight: 400;
+    font-size: 14px;
+}
+
+.gp-gantt-header-row {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 4;
+}
+
+.gp-gantt-header-stack {
+    flex-direction: column;
+}
+
+.gp-gantt-header-subrow {
+    display: flex;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.gp-gantt-col-header {
+    justify-content: center;
+    border-right: 1px solid var(--ink);
+    flex-shrink: 0;
+    position: relative;
+}
+
+.gp-gantt-col-header.is-merged {
+    background: var(--input-bg);
+}
+
+.gp-gantt-col-header.is-selected::after,
+.gp-gantt-left-row.is-selected::after,
+.gp-gantt-task-header.is-selected::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.gp-gantt-col-header.is-col-selected::after,
+.gp-gantt-cell.is-col-selected::after,
+.gp-gantt-header-subrow.is-row-selected::after,
+.gp-gantt-stage-header-column.is-row-selected::after,
+.gp-gantt-task-header.is-row-selected::after,
+.gp-gantt-v-task-track.is-row-selected::after,
+.gp-gantt-stage-name.is-col-selected::after,
+.gp-gantt-stage-header-cell.is-col-selected::after,
+.gp-gantt-v-cell.is-col-selected::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.gp-gantt-row.is-row-selected .gp-gantt-cell::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.gp-gantt-left-row {
+    border-bottom: 1px solid var(--ink);
+    box-sizing: border-box;
+    background: var(--card-bg);
+}
+
+.gp-gantt-left-row.is-selected,
+.gp-gantt-task-header.is-selected,
+.gp-gantt-task-header.is-row-selected {
+    position: relative;
+}
+
+.gp-gantt-left-row:last-child {
+    border-bottom: none;
+    border-bottom-left-radius: 14px;
+}
+
+.gp-gantt-left-row:last-child .gp-gantt-row-name {
+    border-bottom-left-radius: 12px;
+}
+
+.gp-gantt-row:last-child {
+    border-bottom: none;
+    border-bottom-right-radius: 14px;
+}
+
+.gp-gantt-cell:last-child,
+.gp-gantt-cell:has(+ .gp-gantt-bar),
+.gp-gantt-col-header:last-child {
+    border-right: none;
+}
+
+.gp-gantt-header-subrow:first-of-type .gp-gantt-col-header:last-child {
+    border-top-right-radius: 12px;
+}
+
+.gp-gantt-timeline > .gp-gantt-row:last-child .gp-gantt-cell:last-child {
+    border-bottom-right-radius: 12px;
+}
+
+.gp-gantt-timeline > .gp-gantt-row:last-child .gp-gantt-cell:last-child::after,
+.gp-gantt-header-subrow:first-of-type .gp-gantt-col-header:last-child:not(.is-selected):not(.is-col-selected)::after {
+    content: none;
+}
+
+.gp-gantt-row-name,
+.gp-gantt-row {
+    box-sizing: border-box;
+}
+
+.gp-gantt-row-name {
+    display: flex;
+    align-items: center;
+    min-height: 100%;
+    padding-right: 8px;
+    background: var(--card-bg);
+    font-size: 14px;
+}
+
+
+.gp-gantt-name-edit,
+.gp-gantt-col-edit,
+.gp-gantt-cell-edit,
+.gp-table-edit-cell {
+    outline: none;
+    width: 100%;
+    min-height: 24px;
+    padding: 3px 5px;
+    border-radius: 5px;
+    box-sizing: border-box;
+    color: var(--text-color);
+    white-space: pre-wrap;
+    word-break: break-word;
+    text-align: center;
+    transition: transform 0.18s;
+}
+
+.gp-gantt-name-edit:hover,
+.gp-gantt-col-edit:hover,
+.gp-gantt-cell-edit:hover,
+.gp-table-edit-cell:hover {
+    transform: translateY(-2px);
+}
+
+.gp-gantt-name-edit:empty::before,
+.gp-gantt-col-edit:empty::before,
+.gp-gantt-cell-edit:empty::before {
+    content: attr(data-placeholder);
+    color: var(--text-secondary);
+    opacity: 0.55;
+}
+
+.gp-gantt-name-edit:focus,
+.gp-gantt-col-edit:focus,
+.gp-gantt-cell-edit:focus,
+.gp-table-edit-cell:focus {
+    background: var(--input-bg);
+}
+
+/* 左上角编辑框：去掉原生橙色选中高亮，改用不刺眼的淡色；横纵布局统—居中 */
+.gp-gantt-corner-edit {
+    background: transparent;
+    outline: none;
+    text-align: center;
+    width: 100%;
+}
+.gp-gantt-corner-edit:focus {
+    background: transparent;
+}
+.gp-gantt-corner-edit::selection {
+    background: color-mix(in srgb, var(--primary-color) 18%, transparent);
+    color: inherit;
+}
+.gp-gantt-corner-edit::-moz-selection {
+    background: color-mix(in srgb, var(--primary-color) 18%, transparent);
+    color: inherit;
+}
+
+.gp-gantt-row {
+    position: relative;
+    display: flex;
+    border-bottom: 1px solid var(--ink);
+    overflow: visible;
+}
+
+.gp-gantt-cell {
+    position: relative;
+    flex-shrink: 0;
+    border-right: 1px solid var(--ink);
+    background: var(--card-bg);
+    box-sizing: border-box;
+    display: flex;
+    align-items: stretch;
+}
+
+.gp-gantt-cell-edit {
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.gp-gantt-header,
+.gp-gantt-row-name,
+.gp-gantt-col-header,
+.gp-gantt-top-corner,
+.gp-gantt-task-header,
+.gp-gantt-stage-name {
+    position: relative;
+    overflow: visible;
+}
+
+.gp-gantt-line-add-btn,
+.gp-gantt-corner-add-btn,
+.gp-gantt-divider-add-btn {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: none;
+    background: transparent;
+    color: transparent;
+    cursor: pointer;
+    font-size: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2147483647 !important;
+    line-height: 1;
+    padding: 0;
+    pointer-events: auto;
+}
+
+.gp-gantt-line-add-btn::before,
+.gp-gantt-corner-add-btn::before,
+.gp-gantt-divider-add-btn::before {
+    content: '+';
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: var(--on-ink);
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.gp-gantt-line-add-btn:hover::before,
+.gp-gantt-corner-add-btn:hover::before,
+.gp-gantt-divider-add-btn:hover::before {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+.gp-gantt-corner-add-btn {
+    right: -8px;
+    top: -8px;
+}
+
+.gp-gantt-drag-corner {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 24px;
+    height: 24px;
+    z-index: 2147483646;
+    cursor: grab;
+    border-top-left-radius: 12px;
+}
+
+.gp-gantt-drag-corner:active {
+    cursor: grabbing;
+}
+
+.gp-gantt-drag-corner::after {
+    content: '⠿';
+    position: absolute;
+    left: 6px;
+    top: 3px;
+    font-size: 13px;
+    line-height: 1;
+    color: var(--text-secondary);
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+
+.gp-gantt-container:hover .gp-gantt-drag-corner::after {
+    opacity: 0.55;
+}
+
+.gp-gantt-add-first-col-line {
+    right: -8px;
+    bottom: -8px;
+}
+
+.gp-gantt-add-row-line {
+    left: -8px;
+    bottom: -8px;
+}
+
+.gp-gantt-add-col-line {
+    right: -8px;
+    top: -8px;
+}
+
+.gp-gantt-add-stage-line {
+    left: -8px;
+    bottom: -8px;
+}
+
+.gp-gantt-add-task-line {
+    right: -8px;
+    top: -8px;
+}
+
+.gp-gantt-add-header-row-btn {
+    right: auto;
+    bottom: auto;
+    left: auto;
+    top: auto;
+    transform: none;
+    z-index: 2147483647 !important;
+    position: absolute;
+}
+
+.gp-gantt-add-header-row-btn::before {
+    opacity: 1;
+}
+
+.gp-gantt-add-row-divider {
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    transform: none;
+}
+
+
+.gp-gantt-resize-handle {
+    position: absolute;
+    z-index: 18;
+    opacity: 0;
+    background: transparent;
+}
+
+.gp-gantt-resize-handle.is-col {
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 100%;
+    cursor: col-resize;
+}
+
+.gp-gantt-resize-handle.is-row {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 8px;
+    cursor: row-resize;
+}
+
+.gp-gantt-header:hover .gp-gantt-resize-handle,
+.gp-gantt-col-header:hover .gp-gantt-resize-handle,
+.gp-gantt-top-corner:hover .gp-gantt-resize-handle,
+.gp-gantt-task-header:hover .gp-gantt-resize-handle,
+.gp-gantt-stage-name:hover .gp-gantt-resize-handle,
+.gp-gantt-stage-header-column:hover .gp-gantt-resize-handle,
+.gp-gantt-row-name:hover .gp-gantt-resize-handle,
+.gp-gantt-cell:hover .gp-gantt-resize-handle,
+.gp-gantt-v-cell:hover .gp-gantt-resize-handle,
+.gp-gantt-resize-handle:hover {
+    opacity: 1;
+}
+
+.gp-gantt-resize-guide {
+    position: absolute;
+    z-index: 2147483647;
+    pointer-events: none;
+    background: var(--primary-color);
+    border-radius: 999px;
+    opacity: 0.72;
+}
+
+.gp-gantt-resize-guide.is-x {
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    transform: translateX(-1px);
+}
+
+.gp-gantt-resize-guide.is-y {
+    left: 0;
+    right: 0;
+    height: 2px;
+    transform: translateY(-1px);
+}
+
+.gp-gantt-reorder-handle {
+    position: absolute;
+    z-index: 2147483647;
+    opacity: 0;
+    cursor: grab;
+    background: #9ca3af;
+    border-radius: 999px;
+    transition: opacity 0.12s ease, background 0.12s ease, transform 0.12s ease;
+    user-select: none;
+    pointer-events: auto;
+}
+
+.gp-gantt-reorder-handle:active {
+    cursor: grabbing;
+}
+
+.gp-gantt-reorder-handle.is-row {
+    left: -7px;
+    top: 50%;
+    width: 6px;
+    height: 34px;
+    transform: translateY(-50%);
+}
+
+.gp-gantt-reorder-handle.is-col {
+    top: -7px;
+    left: 50%;
+    width: 34px;
+    height: 6px;
+    transform: translateX(-50%);
+}
+
+.gp-gantt-reorder-handle.is-header-row {
+    right: 3px;
+    width: 8px;
+    height: 28px;
+    transform: translateY(-50%);
+    background: #9ca3af;
+    z-index: 2147483647;
+}
+
+.gp-gantt-left-row:has(.gp-gantt-row-name:hover) .gp-gantt-reorder-handle,
+.gp-gantt-task-header:hover .gp-gantt-reorder-handle,
+.gp-gantt-col-header:hover .gp-gantt-reorder-handle,
+.gp-gantt-stage-name:has(.gp-gantt-stage-header-cell:first-child:hover) .gp-gantt-reorder-handle,
+.gp-gantt-header-subrow:has(.gp-gantt-col-header[data-gantt-header-col="0"]:hover) ~ .gp-gantt-top-corner .gp-gantt-reorder-handle.is-header-row,
+.gp-gantt-reorder-handle:hover {
+    opacity: 0.62;
+}
+
+.gp-gantt-reorder-handle.is-row:hover,
+.gp-gantt-reorder-handle.is-header-row:hover {
+    transform: translateY(-50%) scale(1.12);
+}
+
+.gp-gantt-reorder-handle.is-col:hover {
+    transform: translateX(-50%) scale(1.12);
+}
+
+/* 时间表格视图：每行首单元格左侧的行重排把手（拖拽移动行），机制同顶部列头的列把手 */
+.gp-gantt-container.is-table-view .gp-gantt-reorder-handle.is-row {
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 34px;
+}
+.gp-gantt-container.is-table-view .gp-gantt-row:has(.gp-gantt-cell:first-child:hover) .gp-gantt-reorder-handle.is-row {
+    opacity: 0.9;
+}
+.gp-gantt-container.is-table-view .gp-gantt-reorder-handle.is-row:hover {
+    opacity: 0.95;
+    transform: translateY(-50%) scale(1.12);
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-task-header .gp-gantt-reorder-handle.is-row {
+    top: -7px;
+    left: 50%;
+    width: 34px;
+    height: 6px;
+    transform: translateX(-50%);
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-stage-name .gp-gantt-reorder-handle.is-col {
+    left: -7px;
+    top: 50%;
+    width: 6px;
+    height: 34px;
+    transform: translateY(-50%);
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-task-header .gp-gantt-reorder-handle.is-row:hover {
+    transform: translateX(-50%) scale(1.12);
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-stage-column-handle-zone {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    z-index: 2147483646;
+    pointer-events: none;
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-stage-column-handle-zone .gp-gantt-reorder-handle.is-header-row {
+    top: 110px;
+    left: 50%;
+    right: auto;
+    width: 34px;
+    height: 6px;
+    transform: translateX(-50%);
+    pointer-events: auto;
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-stage-column-handle-zone .gp-gantt-reorder-handle.is-header-row:hover {
+    transform: translateX(-50%) scale(1.12);
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-stage-name .gp-gantt-reorder-handle.is-col:hover {
+    transform: translateY(-50%) scale(1.12);
+}
+
+/* 纵向布局：阶段行内的行重排把手（拖拽排序阶段行），与项目节点行一致置于顶部居中 */
+.gp-gantt-container.is-vertical .gp-gantt-stage-header-column .gp-gantt-reorder-handle.is-row {
+    top: -7px;
+    left: 50%;
+    width: 34px;
+    height: 6px;
+    transform: translateX(-50%);
+}
+.gp-gantt-container.is-vertical .gp-gantt-stage-header-column .gp-gantt-reorder-handle.is-row:hover {
+    transform: translateX(-50%) scale(1.12);
+}
+
+.gp-gantt-reorder-indicator {
+    position: absolute;
+    z-index: 2147483647;
+    pointer-events: none;
+    background: var(--primary-color);
+    border-radius: 999px;
+    opacity: 0.85;
+}
+
+.gp-gantt-reorder-indicator.is-x {
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    transform: translateX(-1.5px);
+}
+
+.gp-gantt-reorder-indicator.is-y {
+    left: 0;
+    right: 0;
+    height: 3px;
+    transform: translateY(-1.5px);
+}
+
+.gp-gantt-reorder-preview {
+    position: fixed;
+    z-index: 2147483647;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    max-width: 360px;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--card-bg) 72%, transparent);
+    color: var(--text-color);
+    box-shadow: 0 12px 28px rgba(var(--ink-rgb), 0.22);
+    font-weight: 800;
+    opacity: 0.58;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    backdrop-filter: blur(2px);
+}
+
+.gp-gantt-reorder-preview.is-col {
+    justify-content: center;
+}
+
+.gp-gantt-ctx-menu {
+    position: fixed;
+    z-index: 2147483647;
+    min-width: 118px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.16);
+    font-size: 13px;
+}
+
+html.dark-mode .gp-gantt-ctx-menu,
+body.dark-mode .gp-gantt-ctx-menu {
+    background: #25294c;
+}
+
+.gp-gantt-ctx-menu button {
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-color);
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+}
+
+.gp-gantt-ctx-menu button.gp-gantt-ctx-insert-action {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.gp-gantt-ctx-insert-action input[type="number"] {
+    width: 42px;
+    padding: 2px 5px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    outline: none;
+    background: var(--input-bg);
+    color: var(--text-color);
+    font: inherit;
+    text-align: center;
+}
+
+.gp-gantt-ctx-insert-action input[type="number"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color) 18%, transparent);
+}
+
+.gp-gantt-ctx-menu button:hover {
+    background: var(--hover-bg);
+    color: var(--ink);
+}
+
+.gp-gantt-ctx-menu button.is-danger {
+    color: #EE6A74;
+}
+
+.gp-gantt-ctx-menu button.is-danger:hover {
+    color: #EE6A74;
+    background: color-mix(in srgb, #EE6A74 12%, transparent);
+}
+
+.gp-gantt-bar {
+    position: absolute;
+    top: 50%;
+    height: 24px;
+    transform: translateY(-50%);
+    border-radius: 999px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 18px;
+    box-sizing: border-box;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: visible;
+    cursor: grab;
+    user-select: none;
+    z-index: 3;
+    border: 1.5px solid transparent;
+    transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s, background 0.18s, opacity 0.15s ease;
+}
+
+.gp-gantt-bar:hover,
+.gp-gantt-bar.is-overlay-open {
+    z-index: 2147483646;
+    transform: translateY(calc(-50% - 2px));
+    box-shadow: 0 8px 22px rgba(var(--ink-rgb), 0.18);
+}
+
+html.dark-mode .gp-gantt-bar:hover,
+body.dark-mode .gp-gantt-bar:hover,
+html.dark-mode .gp-gantt-bar.is-overlay-open,
+body.dark-mode .gp-gantt-bar.is-overlay-open {
+    box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.28);
+}
+
+.gp-gantt-bar.is-dragging {
+    cursor: grabbing;
+    opacity: 0.55;
+}
+
+.gp-gantt-bar-text-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-bar-text-wrap {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    position: relative;
+}
+
+.gp-gantt-bar-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 15px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #f1f5f9;              /* 固定浅灰底，与节点状态标签一致，不被甘特条背景影响 */
+    border: 1px solid rgba(0, 0, 0, 0.10);
+    color: inherit;                    /* 状态色由 JSX 内联提供 */
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.gp-gantt-bar-status-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.gp-gantt-bar-text {
+    min-width: 24px;
+    min-height: 18px;
+    max-width: 100%;
+    width: auto;
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    outline: none;
+    pointer-events: auto;
+    border-radius: 5px;
+    padding: 1px 3px;
+    box-sizing: border-box;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-bar-text {
+    flex: 0 1 auto;
+    line-height: 1.2;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.gp-gantt-bar-text:focus {
+    background: transparent;
+    box-shadow: none;
+    cursor: text;
+}
+
+.gp-gantt-bar-text:empty::before {
+    content: attr(data-placeholder);
+    opacity: 0.72;
+    pointer-events: none;
+}
+
+/* 甘特条拖拽把手：高度与甘特条一致，只在靠近拖拽位置时显示 */
+.gp-gantt-bar-handle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 100%;
+    background: transparent;
+    cursor: ew-resize;
+    z-index: 10;
+}
+
+/* 视觉指示器：把手中央的胶囊形状 */
+.gp-gantt-bar-handle::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transition: opacity 0.12s ease;
+    pointer-events: none;
+}
+
+.gp-gantt-bar-handle:hover::after {
+    opacity: 1;
+}
+
+.gp-gantt-bar-handle.is-end {
+    left: auto;
+    right: 0;
+}
+
+/* 右侧把手的视觉指示器从右边缘开始 */
+.gp-gantt-bar-handle.is-end::after {
+    left: auto;
+    right: 5px;
+}
+
+.gp-gantt-container.is-vertical {
+    flex-direction: column;
+    overflow: visible;
+}
+
+.gp-gantt-top-row {
+    display: flex;
+    border-bottom: 1px solid var(--ink);
+    background: var(--input-bg);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+    overflow: visible;
+}
+
+.gp-gantt-top-corner {
+    height: 40px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--ink);
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    box-sizing: border-box;
+    color: var(--text-secondary);
+    font-weight: 400;
+    font-size: 14px;
+}
+
+.gp-gantt-task-header {
+    height: 40px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    background: var(--input-bg);
+    overflow: visible;
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-task-header .gp-gantt-name-edit {
+    align-items: center;
+    justify-content: center;
+}
+
+
+.gp-gantt-v-body {
+    display: flex;
+    align-items: flex-start;
+}
+
+.gp-gantt-stage-col {
+    flex-shrink: 0;
+    border-right: 1px solid var(--ink);
+    background: var(--input-bg);
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+}
+
+.gp-gantt-stage-header-column {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    position: relative;
+    overflow: visible;
+}
+
+.gp-gantt-stage-row-overlay {
+    position: absolute;
+    left: 0;
+    z-index: 12;
+    pointer-events: none;
+}
+
+.gp-gantt-stage-row-overlay .gp-gantt-reorder-handle {
+    pointer-events: auto;
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-stage-row-overlay .gp-gantt-reorder-handle.is-col {
+    left: -7px;
+    top: 50%;
+    width: 6px;
+    height: 34px;
+    transform: translateY(-50%);
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-stage-row-overlay:hover .gp-gantt-reorder-handle.is-col {
+    opacity: 0.62;
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-stage-row-overlay .gp-gantt-reorder-handle.is-col:hover {
+    transform: translateY(-50%) scale(1.12);
+}
+
+.gp-gantt-stage-name {
+    border-bottom: 1px solid var(--ink);
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+.gp-gantt-stage-header-cell {
+    flex-shrink: 0;
+    border-right: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    position: relative;
+    overflow: visible;
+    padding: 0 10px;
+    background: var(--input-bg);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.gp-gantt-stage-header-cell.is-selected::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.gp-gantt-stage-header-cell.is-merge-placeholder {
+    visibility: hidden;
+    padding: 0;
+    border-right: none;
+    pointer-events: none;
+}
+
+.gp-gantt-stage-name:last-child,
+.gp-gantt-v-cell:last-child {
+    border-bottom: none;
+}
+
+.gp-gantt-stage-name:last-child {
+    border-bottom-left-radius: 12px;
+}
+
+.gp-gantt-v-grid {
+    position: relative;
+    flex-shrink: 0;
+    overflow: visible;
+    background: var(--card-bg);
+    align-self: flex-start;
+}
+
+.gp-gantt-v-task-track {
+    position: absolute;
+    top: 0;
+    overflow: visible;
+    border-right: 1px solid var(--ink);
+    box-sizing: border-box;
+}
+
+.gp-gantt-v-cell {
+    position: relative;
+    border-bottom: 1px solid var(--ink);
+    box-sizing: border-box;
+    background: var(--card-bg);
+}
+
+/* 纵向布局四角圆角（仅作用于 is-vertical，不影响横向） */
+.gp-gantt-container.is-vertical .gp-gantt-top-corner {
+    border-top-left-radius: 14px;
+}
+.gp-gantt-container.is-vertical .gp-gantt-top-row > .gp-gantt-task-header:last-child {
+    border-top-right-radius: 14px;
+}
+.gp-gantt-container.is-vertical .gp-gantt-stage-col {
+    border-bottom-left-radius: 14px;
+    overflow: hidden;
+}
+.gp-gantt-container.is-vertical .gp-gantt-stage-col > .gp-gantt-stage-header-column:last-child {
+    border-bottom-left-radius: 14px;
+}
+.gp-gantt-container.is-vertical .gp-gantt-v-grid {
+    border-bottom-right-radius: 14px;
+    overflow: hidden;
+}
+.gp-gantt-container.is-vertical .gp-gantt-v-grid > .gp-gantt-v-task-track:last-child {
+    border-bottom-right-radius: 14px;
+}
+/* 圆角处隐藏非选中遮罩矩形，避免溢出圆角；选中时仍显示选中样式 */
+.gp-gantt-container.is-vertical .gp-gantt-top-row > .gp-gantt-task-header:last-child:not(.is-selected):not(.is-row-selected)::after,
+.gp-gantt-container.is-vertical .gp-gantt-stage-col > .gp-gantt-stage-header-column:last-child:not(.is-row-selected)::after,
+.gp-gantt-container.is-vertical .gp-gantt-v-grid > .gp-gantt-v-task-track:last-child:not(.is-row-selected)::after {
+    content: none;
+}
+
+.gp-gantt-add-placeholder {
+    display: none;
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 1px dashed rgba(var(--ink-rgb), 0.28);
+    border-radius: 999px;
+    background: rgba(var(--ink-rgb), 0.04);
+    color: rgba(var(--ink-rgb), 0.38);
+    font-size: 8px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.gp-gantt-cell:hover .gp-gantt-add-placeholder,
+.gp-gantt-v-cell:hover .gp-gantt-add-placeholder {
+    display: flex;
+    pointer-events: auto;
+}
+
+.gp-gantt-add-placeholder:hover {
+    border-color: rgba(var(--ink-rgb), 0.55);
+    background: rgba(var(--ink-rgb), 0.05);
+    color: rgba(var(--ink-rgb), 0.7);
+}
+
+.gp-gantt-add-placeholder.is-vertical {
+    left: 50%;
+    right: auto;
+    top: 8px;
+    bottom: 8px;
+    transform: translateX(-50%);
+    width: 32px;
+    height: auto;
+    min-height: 48px;
+    border-radius: 999px;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    padding: 10px 4px;
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-bar {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    min-height: 24px;
+    transform: none;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    writing-mode: horizontal-tb;
+    padding: 8px 4px;
+    white-space: normal;
+    word-break: break-word;
+    text-align: center;
+    height: auto;
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-bar:hover,
+.gp-gantt-container.is-vertical .gp-gantt-bar.is-overlay-open {
+    transform: translateY(-2px);
+}
+
+.gp-gantt-bar-actions {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    display: none;
+    gap: 5px;
+    z-index: 2147483647;
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+    white-space: nowrap;
+}
+
+.gp-gantt-bar:hover .gp-gantt-bar-actions,
+.gp-gantt-bar.is-selected .gp-gantt-bar-actions,
+.gp-gantt-bar.is-overlay-open .gp-gantt-bar-actions,
+.gp-gantt-bar-actions:hover {
+    display: flex;
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-bar-actions {
+    top: -18px;
+    right: -10px;
+    left: auto;
+    transform: none;
+    z-index: 2147483647;
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-v-grid,
+.gp-gantt-container.is-vertical .gp-gantt-v-task-track {
+    overflow: visible;
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-bar:hover,
+.gp-gantt-container.is-vertical .gp-gantt-bar.is-selected,
+.gp-gantt-container.is-vertical .gp-gantt-bar.is-overlay-open {
+    z-index: 2147483646;
+}
+
+/* 表格视图：节点块在 cell 内，按钮放块上方 */
+.gp-gantt-cell-bar .gp-gantt-bar-actions {
+    top: auto;
+    right: 2px;
+    bottom: calc(100% + 2px);
+    transform: none;
+}
+
+/* 纵向布局：状态标签在甘特条内部，圆点在上、文字竖排在下（对应横向时圆点左、文字右） */
+.gp-gantt-container.is-vertical .gp-gantt-bar-status {
+    position: absolute;
+    top: 2px;
+    height: auto;
+    min-height: 18px;
+    padding: 3px 4px;
+    writing-mode: horizontal-tb;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    align-self: center;
+    flex-shrink: 0;
+}
+.gp-gantt-container.is-vertical .gp-gantt-bar-status-label {
+    writing-mode: vertical-lr;
+    text-orientation: mixed;
+    line-height: 1;
+    font-size: 10px;
+    font-weight: 700;
+}
+.gp-gantt-container.is-vertical .gp-gantt-bar-status-dot {
+    width: 5px;
+    height: 5px;
+    aspect-ratio: 1;
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+    border-radius: 50%;
+    margin: 0 auto;
+    flex-shrink: 0;
+}
+
+.gp-gantt-node-popover,
+.gp-gantt-node-toolbar,
+.gp-gantt-line-style-toolbar {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2147483647;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+    padding: 2px 4px;
+    display: flex;
+    gap: 0;
+    align-items: center;
+    white-space: nowrap;
+    user-select: none;
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-node-popover,
+.gp-gantt-container.is-vertical .gp-gantt-node-toolbar {
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.gp-gantt-style-row,
+.gp-gantt-style-color-field {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.gp-gantt-style-row > span,
+.gp-gantt-style-color-field {
+    color: var(--text-secondary);
+}
+
+.gp-gantt-style-swatch {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    border: 1.5px solid rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.gp-gantt-style-swatch span {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom right, transparent calc(50% - 0.8px), #e74c3c, #e74c3c calc(50% + 0.8px), transparent calc(50% + 1.6px));
+}
+
+.gp-gantt-style-row button:not(.gp-gantt-style-swatch) {
+    padding: 3px 7px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background: transparent;
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.gp-gantt-style-row button.active {
+    border-color: var(--primary-color);
+    background: var(--active-bg);
+    color: var(--primary-color);
+}
+
+.gp-gantt-style-color-field input {
+    width: 28px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* 纵向：把手横跨甘特条宽度，高度与甘特条一致 */
+.gp-gantt-container.is-vertical .gp-gantt-bar-handle {
+    left: 0;
+    right: 0;
+    top: 0;
+    width: 100%;
+    height: 20px;
+    cursor: ns-resize;
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-bar-handle::after {
+    top: 50%;
+    left: 3px;
+    right: 3px;
+    width: auto;
+    height: 5px;
+    transform: translateY(-50%);
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-bar-handle.is-start {
+    top: 0;
+}
+
+.gp-gantt-container.is-vertical .gp-gantt-bar-handle.is-end {
+    top: auto;
+    bottom: 0;
+}
+
+.gp-schedule-table-wrap {
+    width: calc(100vw - 280px);
+    max-width: calc(100vw - 280px);
+    height: calc(100vh - 140px);
+    min-height: 360px;
+    overflow: auto;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    background: var(--card-bg);
+    box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.08);
+}
+
+/* ===== 月历网格视图（外观与甘特图容器一致） ===== */
+.gp-cal-wrap {
+    position: relative;
+    width: calc(100vw - 280px);
+    max-width: calc(100vw - 280px);
+    height: calc(100vh - 140px);
+    min-height: 360px;
+    overflow: auto;
+    border: none;
+    border-radius: 14px;
+    background: var(--card-bg);
+    box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.08);
+    isolation: isolate;
+    padding: 18px;
+}
+
+.gp-cal-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    pointer-events: none;
+    z-index: 2147483645;
+}
+
+/* ===== 月历网格视图（flex 网格，外观与甘特图一致） ===== */
+.gp-cal-grid {
+    display: flex;
+    flex-direction: column;
+    color: var(--text-color);
+    font-size: 13px;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.gp-cal-corner-row {
+    display: flex;
+    flex-direction: row;
+    border-bottom: 2px solid var(--ink);
+}
+
+.gp-cal-corner {
+    background: var(--input-bg);
+    width: 44px;
+    min-width: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: stretch;
+    border-right: 2px solid var(--ink);
+    text-align: center;
+}
+
+.gp-cal-grid-body {
+    display: flex;
+    flex-direction: row;
+}
+
+.gp-cal-rowhead-col {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    border-right: 2px solid var(--ink);
+}
+
+.gp-cal-cells {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.gp-cal-cell-row {
+    display: flex;
+    flex-direction: row;
+    border-bottom: 1px solid var(--border-color);
+}
+.gp-cal-cell-row:last-child {
+    border-bottom: none;
+}
+
+.gp-cal-top-header {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    flex: 1;
+    min-width: 120px;
+    background: var(--input-bg);
+    border-right: 1px solid var(--border-color);
+}
+
+.gp-cal-rowhead {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    min-height: 48px;
+    background: var(--input-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.gp-cal-cell-box {
+    flex: 1;
+    min-width: 120px;
+    min-height: 48px;
+    border-right: 1px solid var(--border-color);
+    background: var(--card-bg);
+}
+
+/* 纵向布局：行列互换后的视觉对齐 */
+.gp-cal-grid-vertical .gp-cal-top-header { border-right: 1px solid var(--border-color); }
+.gp-cal-grid-vertical .gp-cal-cell-box { min-width: 120px; }
+
+/* 自适应 + 按钮 */
+.gp-cal-add-btn {
+    border: none;
+    background: rgba(var(--ink-rgb), 0.06);
+    color: var(--text-secondary);
+    border-radius: 6px;
+    width: 22px;
+    height: 22px;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    align-self: center;
+    margin: 0 4px;
+    transition: background 0.15s, color 0.15s;
+}
+.gp-cal-add-btn:hover {
+    color: var(--primary-color);
+    background: rgba(var(--primary-color-rgb), 0.16);
+}
+.gp-cal-add-row-end {
+    align-self: stretch;
+    width: auto;
+    height: 30px;
+    margin: 4px 6px;
+    font-size: 16px;
+}
+
+.gp-cal-orient-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    line-height: 1;
+}
+.gp-cal-orient-btn:hover {
+    color: var(--primary-color);
+}
+
+.gp-cal-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--input-bg);
+    padding: 7px 8px;
+    flex: 1;
+    min-width: 0;
+}
+.gp-cal-header-text {
+    outline: none;
+    flex: 1;
+    min-height: 20px;
+    font-weight: 800;
+    color: var(--text-color);
+    word-break: break-all;
+}
+.gp-cal-header-text:empty::before {
+    content: attr(data-placeholder);
+    color: var(--text-secondary);
+    opacity: 0.5;
+    font-weight: 600;
+}
+.gp-cal-header-remove {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+.gp-cal-header:hover .gp-cal-header-remove {
+    opacity: 1;
+}
+.gp-cal-header-remove:hover {
+    color: var(--accent-color);
+}
+
+.gp-cal-rowhead .gp-cal-header {
+    min-width: 90px;
+    background: var(--input-bg);
+}
+
+.gp-cal-cell {
+    padding: 6px;
+    min-width: 130px;
+    min-height: 48px;
+    display: flex;
+    padding: 6px;
+    min-width: 130px;
+    min-height: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--card-bg);
+}
+
+.gp-cal-node {
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--text-secondary);
+    border-radius: 6px;
+    padding: 5px 7px;
+    background: var(--input-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.gp-cal-node-text {
+    outline: none;
+    min-height: 18px;
+    font-size: 12.5px;
+    color: var(--text-color);
+    word-break: break-all;
+    white-space: pre-wrap;
+}
+.gp-cal-node-text:empty::before {
+    content: attr(data-placeholder);
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+.gp-cal-node-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.gp-cal-node-status {
+    border: 1px solid currentColor;
+    background: transparent;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    line-height: 1.5;
+}
+.gp-cal-node-remove {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+    margin-left: auto;
+}
+.gp-cal-node-remove:hover {
+    color: var(--accent-color);
+}
+
+/* 选中甘特条 → 下方关联任务浮层（对齐思维导图选中节点浮层） */
+.gp-gantt-bar.is-selected {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(149, 152, 158, 0.4), 0 8px 10px rgba(168, 173, 181, 0.3);
+    z-index: 2147483646;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 横向布局：条用 top:50% + translateY(-50%) 居中，选中需保留居中位移再叠加 scale */
+.gp-gantt-bar.is-selected {
+    transform: translateY(calc(-50% - 2px)) scale(1.05);
+}
+
+body.dark-mode .gp-gantt-bar.is-selected {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95), 0 0 22px rgba(255, 255, 255, 0.55), 0 8px 25px rgba(255, 255, 255, 0.35);
+}
+
+.gp-gantt-bar-task-popover {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    min-width: 176px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    z-index: 30;
+    overflow: hidden;
+}
+
+body.dark-mode .gp-gantt-bar-task-popover {
+    background: #252949;
+    border-color: #3b426b;
+}
+
+.gp-gantt-bar-task-popover-title {
+    padding: 8px 12px 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.gp-linked-task-toggle {
+    width: 18px;
+    height: 18px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+    flex-shrink: 0;
+}
+
+.gp-linked-task-progress {
+    height: 3px;
+    min-height: 3px;
+    flex-shrink: 0;
+    border-radius: 2px;
+    background: var(--gp-linked-task-progress-track);
+    overflow: hidden;
+    margin: 0 12px 8px;
+}
+
+.gp-linked-task-progress > div {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--gp-linked-task-progress-fill);
+    transition: width 0.3s ease;
+}
+
+.gp-gantt-bar-task-popover-list {
+    padding: 4px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.gp-gantt-bar-task-popover-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 0;
+    border-top: 1px solid #e5e7eb;
+    border-radius: 0;
+    cursor: default;
+    font-size: 12px;
+    color: var(--text-color);
+}
+
+body.dark-mode .gp-gantt-bar-task-popover-item {
+    border-top-color: #3b426b;
+}
+
+.gp-gantt-bar-task-popover-item:hover {
+    background: transparent;
+}
+
+.gp-gantt-bar-task-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 2px solid var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.gp-gantt-bar-task-dot.is-done {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.gp-gantt-bar-task-text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gp-linked-task-jump {
+    padding: 2px;
+    border-radius: 4px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    outline: none;
+}
+
+.gp-gantt-bar-task-popover-more {
+    padding: 6px 10px;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+
+/* Schedule table view - independent from gantt */
+.gp-table-container {
+    position: relative;
+    display: flex;
+    width: max-content;
+    max-width: none;
+    height: max-content;
+    min-height: 0;
+    color: var(--text-color);
+    border: none;
+    border-radius: 14px;
+    overflow: visible;
+    isolation: isolate;
+    background: var(--card-bg);
+    box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.08);
+}
+
+.gp-table-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    pointer-events: none;
+    z-index: 2147483645;
+}
+
+/* 时间表格视图：隐藏左侧边框线 */
+.gp-table-container .gp-table-left-border-line {
+    display: none;
+}
+
+.gp-table-left-border-line,
+.gp-table-header-bottom-line {
+    position: absolute;
+    background: var(--ink);
+    pointer-events: none;
+    z-index: 10001;
+}
+
+.gp-table-left-border-line {
+    width: 2px;
+}
+
+.gp-table-header-bottom-line {
+    height: 2px;
+}
+
+.gp-table-right {
+    flex: none;
+    overflow: visible;
+    background: var(--card-bg);
+    border-top-right-radius: 14px;
+    border-bottom-right-radius: 14px;
+}
+
+.gp-table-timeline {
+    position: relative;
+    min-width: 0;
+    border-top-right-radius: 14px;
+    border-bottom-right-radius: 14px;
+    overflow: visible;
+}
+
+.gp-table-header,
+.gp-table-col-header {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    border-bottom: 1px solid var(--ink);
+    background: var(--input-bg);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.gp-table-header,
+.gp-table-header-row {
+    border-bottom: none;
+}
+
+.gp-table-name-header {
+    padding: 0 12px;
+    z-index: 10001;
+    border-top-left-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gp-table-header-row {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 4;
+}
+
+.gp-table-header-stack {
+    flex-direction: column;
+}
+
+.gp-table-header-subrow {
+    display: flex;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.gp-table-col-header {
+    justify-content: center;
+    border-right: 1px solid var(--ink);
+    flex-shrink: 0;
+    position: relative;
+}
+
+.gp-table-col-header.is-merged {
+    background: var(--input-bg);
+}
+
+.gp-table-col-header.is-selected::after,
+.gp-table-left-row.is-selected::after,
+.gp-table-task-header.is-selected::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.gp-table-col-header.is-col-selected::after,
+.gp-table-cell.is-col-selected::after,
+.gp-table-header-subrow.is-row-selected::after,
+.gp-table-stage-header-column.is-row-selected::after,
+.gp-table-task-header.is-row-selected::after,
+.gp-table-v-task-track.is-row-selected::after,
+.gp-table-stage-name.is-col-selected::after,
+.gp-table-stage-header-cell.is-col-selected::after,
+.gp-table-v-cell.is-col-selected::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.gp-table-row.is-row-selected .gp-table-cell::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.gp-table-left-row {
+    border-bottom: 1px solid var(--ink);
+    box-sizing: border-box;
+    background: var(--card-bg);
+}
+
+.gp-table-left-row.is-selected,
+.gp-table-task-header.is-selected,
+.gp-table-task-header.is-row-selected {
+    position: relative;
+}
+
+.gp-table-left-row:last-child {
+    border-bottom: none;
+    border-bottom-left-radius: 14px;
+}
+
+.gp-table-left-row:last-child .gp-table-row-name {
+    border-bottom-left-radius: 12px;
+}
+
+.gp-table-row:last-child {
+    border-bottom: none;
+    border-bottom-right-radius: 14px;
+}
+
+.gp-table-cell:last-child,
+.gp-table-cell:has(+ .gp-table-bar),
+.gp-table-col-header:last-child {
+    border-right: none;
+}
+
+.gp-table-header-subrow:first-of-type .gp-table-col-header:last-child {
+    border-top-right-radius: 12px;
+}
+
+.gp-table-timeline > .gp-table-row:last-child .gp-table-cell:last-child {
+    border-bottom-right-radius: 12px;
+}
+
+.gp-table-timeline > .gp-table-row:last-child .gp-table-cell:last-child:not(.is-selected):not(.is-node-cell-selected)::after,
+.gp-table-header-subrow:first-of-type .gp-table-col-header:last-child:not(.is-selected):not(.is-col-selected)::after {
+    content: none;
+}
+
+.gp-table-row-name,
+.gp-table-row {
+    box-sizing: border-box;
+}
+
+.gp-table-row-name {
+    display: flex;
+    align-items: center;
+    min-height: 100%;
+    padding-right: 8px;
+    background: var(--card-bg);
+    font-size: 14px;
+}
+
+
+.gp-table-name-edit,
+.gp-table-col-edit,
+.gp-table-cell-edit,
+.gp-table-edit-cell {
+    outline: none;
+    width: 100%;
+    min-height: 24px;
+    padding: 3px 5px;
+    border-radius: 5px;
+    box-sizing: border-box;
+    color: var(--text-color);
+    white-space: pre-wrap;
+    word-break: break-word;
+    text-align: center;
+    transition: transform 0.18s;
+}
+
+.gp-table-name-edit:hover,
+.gp-table-col-edit:hover,
+.gp-table-cell-edit:hover,
+.gp-table-edit-cell:hover {
+    transform: translateY(-2px);
+}
+
+.gp-table-name-edit:empty::before,
+.gp-table-col-edit:empty::before,
+.gp-table-cell-edit:empty::before {
+    content: attr(data-placeholder);
+    color: var(--text-secondary);
+    opacity: 0.55;
+}
+
+.gp-table-name-edit:focus,
+.gp-table-col-edit:focus,
+.gp-table-cell-edit:focus,
+.gp-table-edit-cell:focus {
+    background: var(--input-bg);
+}
+
+/* 左上角编辑框：去掉原生橙色选中高亮，改用不刺眼的淡色；横纵布局统—居中 */
+.gp-table-corner-edit {
+    background: transparent;
+    outline: none;
+    text-align: center;
+    width: 100%;
+}
+.gp-table-corner-edit:focus {
+    background: transparent;
+}
+.gp-table-corner-edit::selection {
+    background: color-mix(in srgb, var(--primary-color) 18%, transparent);
+    color: inherit;
+}
+.gp-table-corner-edit::-moz-selection {
+    background: color-mix(in srgb, var(--primary-color) 18%, transparent);
+    color: inherit;
+}
+
+.gp-table-row {
+    position: relative;
+    display: flex;
+    border-bottom: 1px solid var(--ink);
+    overflow: visible;
+}
+
+.gp-table-cell {
+    position: relative;
+    flex-shrink: 0;
+    border-right: 1px solid var(--ink);
+    background: var(--card-bg);
+    box-sizing: border-box;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+}
+
+.gp-table-cell-edit {
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.gp-table-header,
+.gp-table-row-name,
+.gp-table-col-header,
+.gp-table-top-corner,
+.gp-table-task-header,
+.gp-table-stage-name {
+    position: relative;
+    overflow: visible;
+}
+
+.gp-table-line-add-btn,
+.gp-table-corner-add-btn,
+.gp-table-divider-add-btn {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: none;
+    background: transparent;
+    color: transparent;
+    cursor: pointer;
+    font-size: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2147483647 !important;
+    line-height: 1;
+    padding: 0;
+    pointer-events: auto;
+}
+
+.gp-table-line-add-btn::before,
+.gp-table-corner-add-btn::before,
+.gp-table-divider-add-btn::before {
+    content: '+';
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: var(--on-ink);
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.gp-table-line-add-btn:hover::before,
+.gp-table-corner-add-btn:hover::before,
+.gp-table-divider-add-btn:hover::before {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+.gp-table-corner-add-btn {
+    right: -8px;
+    top: -8px;
+}
+
+.gp-table-drag-corner {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 24px;
+    height: 24px;
+    z-index: 2147483646;
+    cursor: grab;
+    border-top-left-radius: 12px;
+}
+
+.gp-table-drag-corner:active {
+    cursor: grabbing;
+}
+
+.gp-table-drag-corner::after {
+    content: '⠿';
+    position: absolute;
+    left: 6px;
+    top: 3px;
+    font-size: 13px;
+    line-height: 1;
+    color: var(--text-secondary);
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+
+.gp-table-container:hover .gp-table-drag-corner::after {
+    opacity: 0.55;
+}
+
+.gp-table-add-first-col-line {
+    right: -8px;
+    bottom: -8px;
+}
+
+.gp-table-add-row-line {
+    left: -8px;
+    bottom: -8px;
+}
+
+.gp-table-add-col-line {
+    right: -8px;
+    top: -8px;
+}
+
+.gp-table-add-stage-line {
+    left: -8px;
+    bottom: -8px;
+}
+
+.gp-table-add-task-line {
+    right: -8px;
+    top: -8px;
+}
+
+.gp-table-add-header-row-btn {
+    right: auto;
+    bottom: auto;
+    left: auto;
+    top: auto;
+    transform: none;
+    z-index: 2147483647 !important;
+    position: absolute;
+}
+
+.gp-table-add-header-row-btn::before {
+    opacity: 1;
+}
+
+.gp-table-add-row-divider {
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    transform: none;
+}
+
+
+.gp-table-resize-handle {
+    position: absolute;
+    z-index: 18;
+    opacity: 0;
+    background: transparent;
+}
+
+.gp-table-resize-handle.is-col {
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 100%;
+    cursor: col-resize;
+}
+
+.gp-table-resize-handle.is-row {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 8px;
+    cursor: row-resize;
+}
+
+.gp-table-header:hover .gp-table-resize-handle,
+.gp-table-col-header:hover .gp-table-resize-handle,
+.gp-table-top-corner:hover .gp-table-resize-handle,
+.gp-table-task-header:hover .gp-table-resize-handle,
+.gp-table-stage-name:hover .gp-table-resize-handle,
+.gp-table-stage-header-column:hover .gp-table-resize-handle,
+.gp-table-row-name:hover .gp-table-resize-handle,
+.gp-table-cell:hover .gp-table-resize-handle,
+.gp-table-v-cell:hover .gp-table-resize-handle,
+.gp-table-resize-handle:hover {
+    opacity: 1;
+}
+
+.gp-table-resize-guide {
+    position: absolute;
+    z-index: 2147483647;
+    pointer-events: none;
+    background: var(--primary-color);
+    border-radius: 999px;
+    opacity: 0.72;
+}
+
+.gp-table-resize-guide.is-x {
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    transform: translateX(-1px);
+}
+
+.gp-table-resize-guide.is-y {
+    left: 0;
+    right: 0;
+    height: 2px;
+    transform: translateY(-1px);
+}
+
+.gp-table-reorder-handle {
+    position: absolute;
+    z-index: 100;
+    opacity: 0;
+    cursor: grab;
+    background: #9ca3af;
+    border-radius: 999px;
+    transition: opacity 0.12s ease, background 0.12s ease, transform 0.12s ease;
+    user-select: none;
+    pointer-events: auto;
+}
+
+.gp-table-reorder-handle:active {
+    cursor: grabbing;
+}
+
+.gp-table-reorder-handle.is-row {
+    left: -7px;
+    top: 50%;
+    width: 6px;
+    height: 34px;
+    transform: translateY(-50%);
+}
+
+.gp-table-reorder-handle.is-col {
+    top: -7px;
+    left: 50%;
+    width: 34px;
+    height: 6px;
+    transform: translateX(-50%);
+}
+
+.gp-table-reorder-handle.is-header-row {
+    right: 3px;
+    width: 8px;
+    height: 28px;
+    transform: translateY(-50%);
+    background: #9ca3af;
+}
+
+.gp-table-left-row:has(.gp-table-row-name:hover) .gp-table-reorder-handle,
+.gp-table-task-header:hover .gp-table-reorder-handle,
+.gp-table-col-header:hover .gp-table-reorder-handle,
+.gp-table-stage-name:hover .gp-table-reorder-handle,
+.gp-table-header-subrow:hover > .gp-table-reorder-handle.is-header-row,
+.gp-table-header-subrow:has(.gp-table-col-header[data-table-header-col="0"]:hover) .gp-table-reorder-handle.is-row,
+.gp-table-row .gp-table-cell:first-child:hover .gp-table-reorder-handle,
+.gp-table-v-cell:hover .gp-table-reorder-handle.is-col,
+.gp-table-v-task-track:hover > .gp-table-reorder-handle.is-row,
+.gp-table-reorder-handle.is-row:hover {
+    opacity: 0.62;
+}
+
+.gp-table-reorder-handle:hover {
+    opacity: 0.9 !important;
+    background: #9ca3af;
+}
+
+/* 阶段行把手定位在阶段行标签右侧 */
+.gp-table-name-header .gp-table-reorder-handle.is-header-row {
+    left: auto;
+    right: 3px;
+}
+.gp-table-name-header:hover .gp-table-reorder-handle.is-header-row {
+    opacity: 0.9;
+}
+
+.gp-table-reorder-handle.is-row:hover,
+.gp-table-reorder-handle.is-header-row:hover {
+    transform: translateY(-50%) scale(1.12);
+}
+
+.gp-table-reorder-handle.is-col:hover {
+    transform: translateX(-50%) scale(1.12);
+}
+
+/* 时间表格视图：每行首单元格左侧的行重排把手（拖拽移动行），机制同顶部列头的列把手 */
+.gp-table-container .gp-table-reorder-handle.is-row {
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 34px;
+}
+/* 纵向布局：行把手仅在悬停于把手本身时才显示，而非悬停整行即显示 */
+.gp-table-container:not(.is-vertical) .gp-table-reorder-handle.is-row:hover {
+    opacity: 0.95;
+    transform: translateY(-50%) scale(1.12);
+}
+
+.gp-table-container.is-vertical .gp-table-task-header .gp-table-reorder-handle.is-row {
+    top: -7px;
+    left: 50%;
+    width: 34px;
+    height: 6px;
+    transform: translateX(-50%);
+}
+
+.gp-table-container.is-vertical .gp-table-stage-name .gp-table-reorder-handle.is-col {
+    left: -7px;
+    top: 50%;
+    width: 6px;
+    height: 34px;
+    transform: translateY(-50%);
+}
+
+.gp-table-container.is-vertical .gp-table-task-header .gp-table-reorder-handle.is-row:hover {
+    transform: translateX(-50%) scale(1.12);
+}
+
+.gp-table-container.is-vertical .gp-table-stage-column-handle-zone {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    z-index: 2147483646;
+    pointer-events: none;
+}
+
+.gp-table-container.is-vertical .gp-table-stage-column-handle-zone .gp-table-reorder-handle.is-header-row {
+    top: 110px;
+    left: 50%;
+    right: auto;
+    width: 34px;
+    height: 6px;
+    transform: translateX(-50%);
+    pointer-events: auto;
+}
+
+.gp-table-container.is-vertical .gp-table-stage-column-handle-zone:hover .gp-table-reorder-handle.is-header-row {
+    opacity: 0.62;
+}
+
+.gp-table-container.is-vertical .gp-table-stage-column-handle-zone .gp-table-reorder-handle.is-header-row:hover {
+    transform: translateX(-50%) scale(1.12);
+}
+
+.gp-table-container.is-vertical .gp-table-stage-name .gp-table-reorder-handle.is-col:hover {
+    transform: translateY(-50%) scale(1.12);
+}
+
+/* 纵向布局：阶段行内的行重排把手（拖拽排序阶段行），与项目节点行一致置于顶部居中 */
+.gp-table-container.is-vertical .gp-table-stage-header-column .gp-table-reorder-handle.is-row {
+    top: -7px;
+    left: 50%;
+    width: 34px;
+    height: 6px;
+    transform: translateX(-50%);
+}
+.gp-table-container.is-vertical .gp-table-stage-header-column .gp-table-reorder-handle.is-row:hover {
+    transform: translateX(-50%) scale(1.12);
+}
+
+.gp-table-reorder-indicator {
+    position: absolute;
+    z-index: 2147483647;
+    pointer-events: none;
+    background: var(--primary-color);
+    border-radius: 999px;
+    opacity: 0.85;
+}
+
+.gp-table-reorder-indicator.is-x {
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    transform: translateX(-1.5px);
+}
+
+.gp-table-reorder-indicator.is-y {
+    left: 0;
+    right: 0;
+    height: 3px;
+    transform: translateY(-1.5px);
+}
+
+.gp-table-reorder-preview {
+    position: fixed;
+    z-index: 2147483647;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    max-width: 360px;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--card-bg) 72%, transparent);
+    color: var(--text-color);
+    box-shadow: 0 12px 28px rgba(var(--ink-rgb), 0.22);
+    font-weight: 800;
+    opacity: 0.58;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    backdrop-filter: blur(2px);
+}
+
+.gp-table-reorder-preview.is-col {
+    justify-content: center;
+}
+
+.gp-table-ctx-menu {
+    position: fixed;
+    z-index: 2147483647;
+    min-width: 118px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.16);
+    font-size: 13px;
+}
+
+html.dark-mode .gp-table-ctx-menu,
+body.dark-mode .gp-table-ctx-menu {
+    background: #25294c;
+}
+
+.gp-table-ctx-menu button {
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-color);
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+}
+
+.gp-table-ctx-menu button.gp-table-ctx-insert-action {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.gp-table-ctx-insert-action input[type="number"] {
+    width: 42px;
+    padding: 2px 5px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    outline: none;
+    background: var(--input-bg);
+    color: var(--text-color);
+    font: inherit;
+    text-align: center;
+}
+
+.gp-table-ctx-insert-action input[type="number"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color) 18%, transparent);
+}
+
+.gp-table-ctx-menu button:hover {
+    background: var(--hover-bg);
+    color: var(--ink);
+}
+
+.gp-table-ctx-menu button.is-danger {
+    color: #EE6A74;
+}
+
+.gp-table-ctx-menu button.is-danger:hover {
+    color: #EE6A74;
+    background: color-mix(in srgb, #EE6A74 12%, transparent);
+}
+
+.gp-table-bar {
+    position: absolute;
+    top: 50%;
+    height: 24px;
+    transform: translateY(-50%);
+    border-radius: 10px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+    box-sizing: border-box;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: visible;
+    cursor: grab;
+    user-select: none;
+    z-index: 3;
+    border: 1.5px solid transparent;
+    transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s, background 0.18s, opacity 0.15s ease;
+}
+
+.gp-table-bar:hover,
+.gp-table-bar.is-overlay-open {
+    z-index: 2147483646;
+    transform: translateY(calc(-50% - 2px));
+    box-shadow: 0 8px 22px rgba(var(--ink-rgb), 0.18);
+}
+
+html.dark-mode .gp-table-bar:hover,
+body.dark-mode .gp-table-bar:hover,
+html.dark-mode .gp-table-bar.is-overlay-open,
+body.dark-mode .gp-table-bar.is-overlay-open {
+    box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.28);
+}
+
+.gp-table-bar.is-dragging {
+    cursor: grabbing;
+    opacity: 0.55;
+}
+
+.gp-table-bar-text-wrap {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.gp-table-container.is-vertical .gp-table-bar-text-wrap {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.gp-table-bar-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 15px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #f1f5f9;              /* 固定浅灰底，与节点状态标签一致，不被表格条目背景影响 */
+    border: 1px solid rgba(0, 0, 0, 0.10);
+    color: inherit;                    /* 状态色由 JSX 内联提供 */
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.gp-table-bar-status-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.gp-table-bar-text {
+    min-width: 24px;
+    min-height: 18px;
+    max-width: 100%;
+    width: auto;
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    outline: none;
+    pointer-events: auto;
+    border-radius: 5px;
+    padding: 1px 3px;
+    box-sizing: border-box;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.gp-table-container.is-vertical .gp-table-bar-text {
+    flex: 0 1 auto;
+    line-height: 1.2;
+}
+
+.gp-table-bar-text:focus {
+    background: transparent;
+    box-shadow: none;
+    cursor: text;
+}
+
+.gp-table-bar-text:empty::before {
+    content: attr(data-placeholder);
+    opacity: 0.72;
+    pointer-events: none;
+}
+
+.gp-table-bar-handle {
+    position: absolute;
+    top: 3px;
+    width: 10px;
+    height: 18px;
+    border-radius: 999px;
+    background: transparent;
+    cursor: ew-resize;
+}
+
+.gp-table-bar-handle.is-start {
+    left: 5px;
+}
+
+.gp-table-bar-handle.is-end {
+    right: 5px;
+}
+
+.gp-table-container.is-vertical {
+    flex-direction: column;
+    overflow: visible;
+}
+
+.gp-table-top-row {
+    display: flex;
+    border-bottom: 1px solid var(--ink);
+    background: var(--input-bg);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+    overflow: visible;
+}
+
+.gp-table-top-corner {
+    height: 40px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--ink);
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    box-sizing: border-box;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.gp-table-task-header {
+    height: 40px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    background: var(--input-bg);
+    overflow: visible;
+}
+
+.gp-table-container.is-vertical .gp-table-task-header .gp-table-name-edit {
+    align-items: center;
+    justify-content: center;
+}
+
+
+.gp-table-v-body {
+    display: flex;
+    align-items: flex-start;
+}
+
+.gp-table-stage-col {
+    flex-shrink: 0;
+    border-right: 1px solid var(--ink);
+    background: var(--input-bg);
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+}
+
+.gp-table-stage-header-column {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    position: relative;
+    overflow: visible;
+}
+
+.gp-table-stage-row-overlay {
+    position: absolute;
+    left: 0;
+    z-index: 12;
+    pointer-events: none;
+}
+
+.gp-table-stage-row-overlay .gp-table-reorder-handle {
+    pointer-events: auto;
+}
+
+.gp-table-container.is-vertical .gp-table-stage-row-overlay .gp-table-reorder-handle.is-col {
+    left: -7px;
+    top: 50%;
+    width: 6px;
+    height: 34px;
+    transform: translateY(-50%);
+}
+
+.gp-table-container.is-vertical .gp-table-stage-row-overlay:hover .gp-table-reorder-handle.is-col {
+    opacity: 0.62;
+}
+
+.gp-table-container.is-vertical .gp-table-stage-row-overlay .gp-table-reorder-handle.is-col:hover {
+    transform: translateY(-50%) scale(1.12);
+}
+
+.gp-table-stage-name {
+    border-bottom: 1px solid var(--ink);
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+.gp-table-stage-header-cell {
+    flex-shrink: 0;
+    border-right: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    position: relative;
+    overflow: visible;
+    padding: 0 10px;
+    background: var(--input-bg);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.gp-table-stage-header-cell.is-selected::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.gp-table-stage-header-cell.is-merge-placeholder {
+    visibility: hidden;
+    padding: 0;
+    border-right: none;
+    pointer-events: none;
+}
+
+.gp-table-stage-name:last-child,
+.gp-table-v-cell:last-child {
+    border-bottom: none;
+}
+
+.gp-table-stage-name:last-child {
+    border-bottom-left-radius: 12px;
+}
+
+.gp-table-v-grid {
+    position: relative;
+    flex-shrink: 0;
+    overflow: visible;
+    background: var(--card-bg);
+    align-self: flex-start;
+}
+
+.gp-table-v-task-track {
+    position: absolute;
+    top: 0;
+    overflow: visible;
+    border-right: 1px solid var(--ink);
+    box-sizing: border-box;
+}
+
+.gp-table-v-cell {
+    position: relative;
+    border-bottom: 1px solid var(--ink);
+    box-sizing: border-box;
+    background: var(--card-bg);
+    overflow: hidden;
+}
+
+/* 纵向布局四角圆角（仅作用于 is-vertical，不影响横向） */
+.gp-table-container.is-vertical .gp-table-top-corner {
+    border-top-left-radius: 14px;
+}
+.gp-table-container.is-vertical .gp-table-top-row > .gp-table-task-header:last-child {
+    border-top-right-radius: 14px;
+}
+.gp-table-container.is-vertical .gp-table-stage-col {
+    border-bottom-left-radius: 14px;
+    overflow: visible;
+}
+.gp-table-container.is-vertical .gp-table-stage-col > .gp-table-stage-header-column:last-child {
+    border-bottom-left-radius: 14px;
+}
+.gp-table-container.is-vertical .gp-table-v-grid {
+    border-bottom-right-radius: 14px;
+    overflow: visible;
+}
+.gp-table-container.is-vertical .gp-table-v-grid > .gp-table-v-task-track:last-child {
+    border-bottom-right-radius: 14px;
+}
+/* 圆角处隐藏非选中遮罩矩形，避免溢出圆角；选中时仍显示选中样式 */
+.gp-table-container.is-vertical .gp-table-top-row > .gp-table-task-header:last-child:not(.is-selected):not(.is-row-selected)::after,
+.gp-table-container.is-vertical .gp-table-stage-col > .gp-table-stage-header-column:last-child:not(.is-row-selected)::after,
+.gp-table-container.is-vertical .gp-table-v-grid > .gp-table-v-task-track:last-child:not(.is-row-selected)::after {
+    content: none;
+}
+
+.gp-table-add-placeholder {
+    display: none;
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 1px dashed rgba(var(--ink-rgb), 0.28);
+    border-radius: 10px;
+    background: rgba(var(--ink-rgb), 0.04);
+    color: rgba(var(--ink-rgb), 0.38);
+    font-size: 8px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.gp-table-cell:hover .gp-table-add-placeholder,
+.gp-table-v-cell:hover .gp-table-add-placeholder {
+    display: flex;
+    pointer-events: auto;
+}
+
+.gp-table-add-placeholder:hover {
+    border-color: rgba(var(--ink-rgb), 0.55);
+    background: rgba(var(--ink-rgb), 0.05);
+    color: rgba(var(--ink-rgb), 0.7);
+}
+
+.gp-table-add-placeholder.is-vertical {
+    left: 8px;
+    right: 8px;
+    top: 8px;
+    bottom: 8px;
+    transform: none;
+    width: auto;
+    height: auto;
+    min-height: 48px;
+    border-radius: 10px;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    padding: 10px 4px;
+}
+
+.gp-table-container.is-vertical .gp-table-bar {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    min-height: 24px;
+    transform: none;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    writing-mode: horizontal-tb;
+    padding: 8px 4px;
+    white-space: normal;
+    word-break: break-word;
+    text-align: center;
+    height: auto;
+}
+
+.gp-table-container.is-vertical .gp-table-bar:hover,
+.gp-table-container.is-vertical .gp-table-bar.is-overlay-open {
+    transform: translateY(-2px);
+}
+
+.gp-table-bar-actions {
+    position: absolute;
+    top: -8px;
+    right: 4px;
+    left: 4px;
+    display: none;
+    gap: 5px;
+    z-index: 2147483647;
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+    white-space: nowrap;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.gp-table-bar-actions.is-portal {
+    display: flex;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+}
+
+.gp-table-bar:hover .gp-table-bar-actions:not(.is-portal),
+.gp-table-bar.is-selected .gp-table-bar-actions:not(.is-portal),
+.gp-table-bar.is-overlay-open .gp-table-bar-actions:not(.is-portal),
+.gp-table-bar-actions:hover {
+    display: flex;
+}
+
+.gp-table-container.is-vertical .gp-table-bar-actions:not(.is-portal) {
+    top: -10px;
+    right: -10px;
+    left: auto;
+    transform: none;
+}
+
+/* 表格视图：节点块在 cell 内，使用相对定位，高度自适应内容 */
+.gp-table-cell-bar {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    height: auto !important;
+    transform: none !important;
+}
+
+.gp-table-cell-bar:hover,
+.gp-table-cell-bar.is-overlay-open {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 22px rgba(var(--ink-rgb), 0.18);
+    z-index: 2147483646;
+}
+
+.gp-table-row:has(.gp-table-cell-bar:hover),
+.gp-table-row:has(.gp-table-cell-bar.is-overlay-open),
+.gp-table-row:has(.gp-table-node-toolbar),
+.gp-table-row:has(.gp-table-node-popover),
+.gp-table-cell:has(.gp-table-cell-bar:hover),
+.gp-table-cell:has(.gp-table-cell-bar.is-overlay-open),
+.gp-table-cell:has(.gp-table-node-toolbar),
+.gp-table-cell:has(.gp-table-node-popover) {
+    z-index: 2147483646;
+}
+
+html.dark-mode .gp-table-cell-bar:hover,
+body.dark-mode .gp-table-cell-bar:hover,
+html.dark-mode .gp-table-cell-bar.is-overlay-open,
+body.dark-mode .gp-table-cell-bar.is-overlay-open {
+    box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.28);
+}
+
+/* 横向时间表格：节点块按钮挂在节点块内部，随节点块一起移动/缩放，下半部约 30% 与节点块重叠 */
+.gp-table-cell-bar .gp-table-bar-actions:not(.is-portal) {
+    top: -14px;
+    right: -10px;
+    left: auto;
+    bottom: auto;
+    transform: none;
+}
+
+.gp-table-cell-bar .gp-table-node-toolbar,
+.gp-table-cell-bar .gp-table-node-popover {
+    bottom: calc(100% + 4px);
+}
+
+/* 纵向布局：状态标签在表格条目内部，圆点在上、文字竖排在下（对应横向时圆点左、文字右） */
+.gp-table-container.is-vertical .gp-table-bar-status {
+    height: auto;
+    min-height: 18px;
+    padding: 3px 4px;
+    writing-mode: horizontal-tb;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    align-self: center;
+    flex-shrink: 0;
+}
+.gp-table-container.is-vertical .gp-table-bar-status-label {
+    writing-mode: vertical-lr;
+    text-orientation: mixed;
+    line-height: 1;
+    font-size: 10px;
+    font-weight: 700;
+}
+.gp-table-container.is-vertical .gp-table-bar-status-dot {
+    width: 5px;
+    height: 5px;
+    aspect-ratio: 1;
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+    border-radius: 50%;
+    margin: 0 auto;
+    flex-shrink: 0;
+}
+
+.gp-table-node-popover,
+.gp-table-node-toolbar,
+.gp-table-line-style-toolbar {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2147483647;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+    padding: 2px 4px;
+    display: flex;
+    gap: 0;
+    align-items: center;
+    white-space: nowrap;
+    user-select: none;
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+}
+
+.gp-table-container.is-vertical .gp-table-node-popover,
+.gp-table-container.is-vertical .gp-table-node-toolbar {
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.gp-table-style-row,
+.gp-table-style-color-field {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.gp-table-style-row > span,
+.gp-table-style-color-field {
+    color: var(--text-secondary);
+}
+
+.gp-table-style-swatch {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    border: 1.5px solid rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.gp-table-style-swatch span {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom right, transparent calc(50% - 0.8px), #e74c3c, #e74c3c calc(50% + 0.8px), transparent calc(50% + 1.6px));
+}
+
+.gp-table-style-row button:not(.gp-table-style-swatch) {
+    padding: 3px 7px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background: transparent;
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.gp-table-style-row button.active {
+    border-color: var(--primary-color);
+    background: var(--active-bg);
+    color: var(--primary-color);
+}
+
+.gp-table-style-color-field input {
+    width: 28px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.gp-table-container.is-vertical .gp-table-bar-handle {
+    left: 3px;
+    right: 3px;
+    width: auto;
+    height: 8px;
+    cursor: ns-resize;
+}
+
+.gp-table-container.is-vertical .gp-table-bar-handle.is-start {
+    top: 5px;
+}
+
+.gp-table-container.is-vertical .gp-table-bar-handle.is-end {
+    top: auto;
+    bottom: 5px;
+}
+
+.gp-schedule-table-wrap {
+    width: calc(100vw - 280px);
+    max-width: calc(100vw - 280px);
+    height: calc(100vh - 140px);
+    min-height: 360px;
+    overflow: auto;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    background: var(--card-bg);
+    box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.08);
+}
+
+/* ===== 月历网格视图（外观与时间表格容器一致） ===== */
+.gp-cal-wrap {
+    position: relative;
+    width: calc(100vw - 280px);
+    max-width: calc(100vw - 280px);
+    height: calc(100vh - 140px);
+    min-height: 360px;
+    overflow: auto;
+    border: none;
+    border-radius: 14px;
+    background: var(--card-bg);
+    box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.08);
+    isolation: isolate;
+    padding: 18px;
+}
+
+.gp-cal-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    pointer-events: none;
+    z-index: 2147483645;
+}
+
+/* ===== 月历网格视图（flex 网格，外观与时间表格一致） ===== */
+.gp-cal-grid {
+    display: flex;
+    flex-direction: column;
+    color: var(--text-color);
+    font-size: 13px;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.gp-cal-corner-row {
+    display: flex;
+    flex-direction: row;
+    border-bottom: 2px solid var(--ink);
+}
+
+.gp-cal-corner {
+    background: var(--input-bg);
+    width: 44px;
+    min-width: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: stretch;
+    border-right: 2px solid var(--ink);
+    text-align: center;
+}
+
+.gp-cal-grid-body {
+    display: flex;
+    flex-direction: row;
+}
+
+.gp-cal-rowhead-col {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    border-right: 2px solid var(--ink);
+}
+
+.gp-cal-cells {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.gp-cal-cell-row {
+    display: flex;
+    flex-direction: row;
+    border-bottom: 1px solid var(--border-color);
+}
+.gp-cal-cell-row:last-child {
+    border-bottom: none;
+}
+
+.gp-cal-top-header {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    flex: 1;
+    min-width: 120px;
+    background: var(--input-bg);
+    border-right: 1px solid var(--border-color);
+}
+
+.gp-cal-rowhead {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    min-height: 48px;
+    background: var(--input-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.gp-cal-cell-box {
+    flex: 1;
+    min-width: 120px;
+    min-height: 48px;
+    border-right: 1px solid var(--border-color);
+    background: var(--card-bg);
+}
+
+/* 纵向布局：行列互换后的视觉对齐 */
+.gp-cal-grid-vertical .gp-cal-top-header { border-right: 1px solid var(--border-color); }
+.gp-cal-grid-vertical .gp-cal-cell-box { min-width: 120px; }
+
+/* 自适应 + 按钮 */
+.gp-cal-add-btn {
+    border: none;
+    background: rgba(var(--ink-rgb), 0.06);
+    color: var(--text-secondary);
+    border-radius: 6px;
+    width: 22px;
+    height: 22px;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    align-self: center;
+    margin: 0 4px;
+    transition: background 0.15s, color 0.15s;
+}
+.gp-cal-add-btn:hover {
+    color: var(--primary-color);
+    background: rgba(var(--primary-color-rgb), 0.16);
+}
+.gp-cal-add-row-end {
+    align-self: stretch;
+    width: auto;
+    height: 30px;
+    margin: 4px 6px;
+    font-size: 16px;
+}
+
+.gp-cal-orient-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    line-height: 1;
+}
+.gp-cal-orient-btn:hover {
+    color: var(--primary-color);
+}
+
+.gp-cal-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--input-bg);
+    padding: 7px 8px;
+    flex: 1;
+    min-width: 0;
+}
+.gp-cal-header-text {
+    outline: none;
+    flex: 1;
+    min-height: 20px;
+    font-weight: 800;
+    color: var(--text-color);
+    word-break: break-all;
+}
+.gp-cal-header-text:empty::before {
+    content: attr(data-placeholder);
+    color: var(--text-secondary);
+    opacity: 0.5;
+    font-weight: 600;
+}
+.gp-cal-header-remove {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+.gp-cal-header:hover .gp-cal-header-remove {
+    opacity: 1;
+}
+.gp-cal-header-remove:hover {
+    color: var(--accent-color);
+}
+
+.gp-cal-rowhead .gp-cal-header {
+    min-width: 90px;
+    background: var(--input-bg);
+}
+
+.gp-cal-cell {
+    padding: 6px;
+    min-width: 130px;
+    min-height: 48px;
+    display: flex;
+    padding: 6px;
+    min-width: 130px;
+    min-height: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--card-bg);
+}
+
+.gp-cal-node {
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--text-secondary);
+    border-radius: 6px;
+    padding: 5px 7px;
+    background: var(--input-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.gp-cal-node-text {
+    outline: none;
+    min-height: 18px;
+    font-size: 12.5px;
+    color: var(--text-color);
+    word-break: break-all;
+    white-space: pre-wrap;
+}
+.gp-cal-node-text:empty::before {
+    content: attr(data-placeholder);
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+.gp-cal-node-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.gp-cal-node-status {
+    border: 1px solid currentColor;
+    background: transparent;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    line-height: 1.5;
+}
+.gp-cal-node-remove {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+    margin-left: auto;
+}
+.gp-cal-node-remove:hover {
+    color: var(--accent-color);
+}
+
+/* 选中表格条目 → 下方关联任务浮层（对齐思维导图选中节点浮层） */
+.gp-table-bar.is-selected {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(149, 152, 158, 0.4), 0 8px 10px rgba(168, 173, 181, 0.3);
+    z-index: 2147483646;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 横向布局：条用 top:50% + translateY(-50%) 居中，选中需保留居中位移再叠加 scale */
+.gp-table-bar.is-selected {
+    transform: translateY(calc(-50% - 2px)) scale(1.05);
+}
+
+body.dark-mode .gp-table-bar.is-selected {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95), 0 0 22px rgba(255, 255, 255, 0.55), 0 8px 25px rgba(255, 255, 255, 0.35);
+}
+
+.gp-table-bar-task-popover {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    min-width: 176px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    z-index: 30;
+    overflow: hidden;
+}
+
+body.dark-mode .gp-table-bar-task-popover {
+    background: #252949;
+    border-color: #3b426b;
+}
+
+.gp-table-bar-task-popover-title {
+    padding: 8px 12px 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.gp-table-bar-task-popover-list {
+    padding: 4px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.gp-table-bar-task-popover-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 0;
+    border-top: 1px solid #e5e7eb;
+    border-radius: 0;
+    cursor: default;
+    font-size: 12px;
+    color: var(--text-color);
+}
+
+body.dark-mode .gp-table-bar-task-popover-item {
+    border-top-color: #3b426b;
+}
+
+.gp-table-bar-task-popover-item:hover {
+    background: transparent;
+}
+
+.gp-table-bar-task-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 2px solid var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.gp-table-bar-task-dot.is-done {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.gp-table-bar-task-text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gp-table-bar-task-popover-more {
+    padding: 6px 10px;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+
+.gp-cal-cell-add {
+    border: 1px dashed var(--border-color);
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: 6px;
+    padding: 3px 6px;
+    font-size: 11.5px;
+    cursor: pointer;
+    align-self: flex-start;
+}
+.gp-cal-cell-add:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.gp-schedule-table {
+    width: 100%;
+    min-width: 920px;
+    border-collapse: collapse;
+    color: var(--text-color);
+    font-size: 13px;
+}
+
+.gp-schedule-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--input-bg);
+    color: var(--text-secondary);
+    padding: 9px 12px;
+    text-align: left;
+    border: 1px solid var(--border-color);
+    font-weight: 800;
+}
+
+.gp-schedule-table td {
+    padding: 5px 10px;
+    border: 1px solid var(--border-color);
+    vertical-align: middle;
+    background: var(--card-bg);
+}
+
+.gp-schedule-table tr.is-root td {
+    font-weight: 800;
+    background: var(--input-bg);
+}
+
+.gp-table-edit-cell:empty::before {
+    content: attr(data-placeholder);
+    color: var(--text-secondary);
+    opacity: 0.55;
+}
+
+.gp-table-status-btn {
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* 节点行单元格输入栏 - 聚焦时显示边框 */
+.gp-table-cell-input:focus {
+    border: 1.5px solid var(--primary-color);
+    border-radius: 10px;
+    outline: none;
+    opacity: 1;
+    padding: 2px 4px;
+}
+
+/* 节点单元格选中样式 */
+.gp-table-cell.is-node-cell-selected {
+    position: relative;
+}
+
+.gp-table-cell.is-node-cell-selected::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    pointer-events: none;
+    z-index: 1;
+}
+
+
+

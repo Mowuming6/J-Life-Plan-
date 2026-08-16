@@ -1,0 +1,1636 @@
+.timetable-container {
+    position: relative;
+    display: flex;
+    width: max-content;
+    max-width: none;
+    height: max-content;
+    min-height: 0;
+    color: var(--text-color);
+    border: none;
+    border-radius: 14px;
+    overflow: visible;
+    isolation: isolate;
+    background: var(--card-bg);
+    box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.08);
+}
+
+.timetable-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    pointer-events: none;
+    z-index: 2147483645;
+}
+
+.timetable-left {
+    background: var(--input-bg);
+    position: relative;
+    z-index: 10000;
+    border-top-left-radius: 14px;
+    border-bottom-left-radius: 14px;
+    overflow: visible;
+}
+
+.timetable-left-border-line,
+.timetable-header-bottom-line {
+    position: absolute;
+    background: var(--ink);
+    pointer-events: none;
+    z-index: 10001;
+}
+
+.timetable-left-border-line {
+    width: 2px;
+}
+
+.timetable-header-bottom-line {
+    height: 2px;
+}
+
+.timetable-right {
+    flex: none;
+    overflow: visible;
+    background: var(--card-bg);
+    border-top-right-radius: 14px;
+    border-bottom-right-radius: 14px;
+}
+
+.timetable-timeline {
+    position: relative;
+    min-width: 0;
+    border-top-right-radius: 14px;
+    border-bottom-right-radius: 14px;
+    overflow: visible;
+}
+
+.timetable-header,
+.timetable-col-header {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    border-bottom: 1px solid var(--ink);
+    background: var(--input-bg);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.timetable-header,
+.timetable-header-row {
+    border-bottom: none;
+}
+
+.timetable-name-header {
+    padding: 0 12px;
+    z-index: 10001;
+    border-top-left-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.timetable-header-row {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 4;
+}
+
+.timetable-header-stack {
+    flex-direction: column;
+}
+
+.timetable-header-subrow {
+    display: flex;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.timetable-col-header {
+    justify-content: center;
+    border-right: 1px solid var(--ink);
+    flex-shrink: 0;
+    position: relative;
+}
+
+.timetable-col-header.is-merged {
+    background: var(--input-bg);
+}
+
+.timetable-col-header.is-selected::after,
+.timetable-left-row.is-selected::after,
+.timetable-task-header.is-selected::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.timetable-col-header.is-col-selected::after,
+.timetable-cell.is-col-selected::after,
+.timetable-header-subrow.is-row-selected::after,
+.timetable-stage-header-column.is-row-selected::after,
+.timetable-task-header.is-row-selected::after,
+.timetable-v-task-track.is-row-selected::after,
+.timetable-stage-name.is-col-selected::after,
+.timetable-stage-header-cell.is-col-selected::after,
+.timetable-v-cell.is-col-selected::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.timetable-row.is-row-selected .timetable-cell::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.timetable-left-row {
+    border-bottom: 1px solid var(--ink);
+    box-sizing: border-box;
+    background: var(--card-bg);
+}
+
+.timetable-left-row.is-selected,
+.timetable-task-header.is-selected,
+.timetable-task-header.is-row-selected {
+    position: relative;
+}
+
+.timetable-left-row:last-child {
+    border-bottom: none;
+    border-bottom-left-radius: 14px;
+}
+
+.timetable-left-row:last-child .timetable-row-name {
+    border-bottom-left-radius: 12px;
+}
+
+.timetable-row:last-child {
+    border-bottom: none;
+    border-bottom-right-radius: 14px;
+}
+
+.timetable-cell:last-child,
+.timetable-cell:has(+ .timetable-bar),
+.timetable-col-header:last-child {
+    border-right: none;
+}
+
+.timetable-header-subrow:first-of-type .timetable-col-header:last-child {
+    border-top-right-radius: 12px;
+}
+
+.timetable-timeline > .timetable-row:last-child .timetable-cell:last-child {
+    border-bottom-right-radius: 12px;
+}
+
+.timetable-timeline > .timetable-row:last-child .timetable-cell:last-child::after,
+.timetable-header-subrow:first-of-type .timetable-col-header:last-child::after {
+    content: none;
+}
+
+.timetable-row-name,
+.timetable-row {
+    box-sizing: border-box;
+}
+
+.timetable-row-name {
+    display: flex;
+    align-items: center;
+    min-height: 100%;
+    padding-right: 8px;
+    background: var(--card-bg);
+    font-size: 14px;
+}
+
+
+.timetable-name-edit,
+.timetable-col-edit,
+.timetable-cell-edit,
+.gp-table-edit-cell {
+    outline: none;
+    width: 100%;
+    min-height: 24px;
+    padding: 3px 5px;
+    border-radius: 5px;
+    box-sizing: border-box;
+    color: var(--text-color);
+    white-space: pre-wrap;
+    word-break: break-word;
+    text-align: center;
+    transition: transform 0.18s;
+}
+
+.timetable-name-edit:hover,
+.timetable-col-edit:hover,
+.timetable-cell-edit:hover,
+.gp-table-edit-cell:hover {
+    transform: translateY(-2px);
+}
+
+.timetable-name-edit:empty::before,
+.timetable-col-edit:empty::before,
+.timetable-cell-edit:empty::before {
+    content: attr(data-placeholder);
+    color: var(--text-secondary);
+    opacity: 0.55;
+}
+
+.timetable-name-edit:focus,
+.timetable-col-edit:focus,
+.timetable-cell-edit:focus,
+.gp-table-edit-cell:focus {
+    background: var(--input-bg);
+}
+
+/* 左上角编辑框：去掉原生橙色选中高亮，改用不刺眼的淡色；横纵布局统—居中 */
+.timetable-corner-edit {
+    background: transparent;
+    outline: none;
+    text-align: center;
+    width: 100%;
+}
+.timetable-corner-edit:focus {
+    background: transparent;
+}
+.timetable-corner-edit::selection {
+    background: color-mix(in srgb, var(--primary-color) 18%, transparent);
+    color: inherit;
+}
+.timetable-corner-edit::-moz-selection {
+    background: color-mix(in srgb, var(--primary-color) 18%, transparent);
+    color: inherit;
+}
+
+.timetable-row {
+    position: relative;
+    display: flex;
+    border-bottom: 1px solid var(--ink);
+    overflow: visible;
+}
+
+.timetable-cell {
+    position: relative;
+    flex-shrink: 0;
+    border-right: 1px solid var(--ink);
+    background: var(--card-bg);
+    box-sizing: border-box;
+    display: flex;
+    align-items: stretch;
+}
+
+.timetable-cell-edit {
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.timetable-header,
+.timetable-row-name,
+.timetable-col-header,
+.timetable-top-corner,
+.timetable-task-header,
+.timetable-stage-name {
+    position: relative;
+    overflow: visible;
+}
+
+.timetable-line-add-btn,
+.timetable-corner-add-btn,
+.timetable-divider-add-btn {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: none;
+    background: transparent;
+    color: transparent;
+    cursor: pointer;
+    font-size: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2147483647 !important;
+    line-height: 1;
+    padding: 0;
+    pointer-events: auto;
+}
+
+.timetable-line-add-btn::before,
+.timetable-corner-add-btn::before,
+.timetable-divider-add-btn::before {
+    content: '+';
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: var(--on-ink);
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.timetable-line-add-btn:hover::before,
+.timetable-corner-add-btn:hover::before,
+.timetable-divider-add-btn:hover::before {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+.timetable-corner-add-btn {
+    right: -8px;
+    top: -8px;
+}
+
+.timetable-drag-corner {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 24px;
+    height: 24px;
+    z-index: 2147483646;
+    cursor: grab;
+    border-top-left-radius: 12px;
+}
+
+.timetable-drag-corner:active {
+    cursor: grabbing;
+}
+
+.timetable-drag-corner::after {
+    content: '⠿';
+    position: absolute;
+    left: 6px;
+    top: 3px;
+    font-size: 13px;
+    line-height: 1;
+    color: var(--text-secondary);
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+
+.timetable-container:hover .timetable-drag-corner::after {
+    opacity: 0.55;
+}
+
+.timetable-add-first-col-line {
+    right: -8px;
+    bottom: -8px;
+}
+
+.timetable-add-row-line {
+    left: -8px;
+    bottom: -8px;
+}
+
+.timetable-add-col-line {
+    right: -8px;
+    top: -8px;
+}
+
+.timetable-add-stage-line {
+    left: -8px;
+    bottom: -8px;
+}
+
+.timetable-add-task-line {
+    right: -8px;
+    top: -8px;
+}
+
+.timetable-add-header-row-btn {
+    right: -8px;
+    bottom: -8px;
+    z-index: 2147483647 !important;
+    position: absolute;
+}
+
+.timetable-add-row-divider {
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    transform: none;
+}
+
+
+.timetable-resize-handle {
+    position: absolute;
+    z-index: 18;
+    opacity: 0;
+    background: transparent;
+}
+
+.timetable-resize-handle.is-col {
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 100%;
+    cursor: col-resize;
+}
+
+.timetable-resize-handle.is-row {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 8px;
+    cursor: row-resize;
+}
+
+.timetable-header:hover .timetable-resize-handle,
+.timetable-col-header:hover .timetable-resize-handle,
+.timetable-top-corner:hover .timetable-resize-handle,
+.timetable-task-header:hover .timetable-resize-handle,
+.timetable-stage-name:hover .timetable-resize-handle,
+.timetable-stage-header-column:hover .timetable-resize-handle,
+.timetable-row-name:hover .timetable-resize-handle,
+.timetable-cell:hover .timetable-resize-handle,
+.timetable-v-cell:hover .timetable-resize-handle,
+.timetable-resize-handle:hover {
+    opacity: 1;
+}
+
+.timetable-resize-guide {
+    position: absolute;
+    z-index: 2147483647;
+    pointer-events: none;
+    background: var(--primary-color);
+    border-radius: 999px;
+    opacity: 0.72;
+}
+
+.timetable-resize-guide.is-x {
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    transform: translateX(-1px);
+}
+
+.timetable-resize-guide.is-y {
+    left: 0;
+    right: 0;
+    height: 2px;
+    transform: translateY(-1px);
+}
+
+.timetable-reorder-handle {
+    position: absolute;
+    z-index: 2147483647;
+    opacity: 0;
+    cursor: grab;
+    background: #9ca3af;
+    border-radius: 999px;
+    transition: opacity 0.12s ease, background 0.12s ease, transform 0.12s ease;
+    user-select: none;
+    pointer-events: auto;
+}
+
+.timetable-reorder-handle:active {
+    cursor: grabbing;
+}
+
+.timetable-reorder-handle.is-row {
+    left: -7px;
+    top: 50%;
+    width: 6px;
+    height: 34px;
+    transform: translateY(-50%);
+}
+
+.timetable-reorder-handle.is-col {
+    top: -7px;
+    left: 50%;
+    width: 34px;
+    height: 6px;
+    transform: translateX(-50%);
+}
+
+.timetable-reorder-handle.is-header-row {
+    right: 3px;
+    width: 8px;
+    height: 28px;
+    transform: translateY(-50%);
+    background: #9ca3af;
+    z-index: 2147483647;
+}
+
+/* 列把手 / 表头行把手：悬停整列/表头时显示 */
+.timetable-col-header:hover .timetable-reorder-handle,
+.timetable-stage-name:hover .timetable-reorder-handle,
+.timetable-header-subrow:hover > .timetable-reorder-handle.is-header-row {
+    opacity: 0.62;
+}
+/* 纵向布局的行把手(.is-row)：仅在悬停于把手自身时才显示，而非悬停整行即显示 */
+
+.timetable-reorder-handle:hover {
+    opacity: 0.9 !important;
+    background: #9ca3af;
+}
+
+.timetable-reorder-handle.is-row:hover,
+.timetable-reorder-handle.is-header-row:hover {
+    transform: translateY(-50%) scale(1.12);
+}
+
+.timetable-reorder-handle.is-col:hover {
+    transform: translateX(-50%) scale(1.12);
+}
+
+.timetable-container.is-vertical .timetable-task-header .timetable-reorder-handle.is-row {
+    top: -7px;
+    left: 50%;
+    width: 34px;
+    height: 6px;
+    transform: translateX(-50%);
+}
+
+.timetable-container.is-vertical .timetable-stage-name .timetable-reorder-handle.is-col {
+    left: -7px;
+    top: 50%;
+    width: 6px;
+    height: 34px;
+    transform: translateY(-50%);
+}
+
+.timetable-container.is-vertical .timetable-task-header .timetable-reorder-handle.is-row:hover {
+    transform: translateX(-50%) scale(1.12);
+}
+
+.timetable-container.is-vertical .timetable-stage-column-handle-zone {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    z-index: 2147483646;
+    pointer-events: none;
+}
+
+.timetable-container.is-vertical .timetable-stage-column-handle-zone .timetable-reorder-handle.is-header-row {
+    top: 110px;
+    left: 50%;
+    right: auto;
+    width: 34px;
+    height: 6px;
+    transform: translateX(-50%);
+    pointer-events: auto;
+}
+
+.timetable-container.is-vertical .timetable-stage-column-handle-zone:hover .timetable-reorder-handle.is-header-row {
+    opacity: 0.62;
+}
+
+.timetable-container.is-vertical .timetable-stage-column-handle-zone .timetable-reorder-handle.is-header-row:hover {
+    transform: translateX(-50%) scale(1.12);
+}
+
+.timetable-container.is-vertical .timetable-stage-name .timetable-reorder-handle.is-col:hover {
+    transform: translateY(-50%) scale(1.12);
+}
+
+.timetable-reorder-indicator {
+    position: absolute;
+    z-index: 2147483647;
+    pointer-events: none;
+    background: var(--primary-color);
+    border-radius: 999px;
+    opacity: 0.85;
+}
+
+.timetable-reorder-indicator.is-x {
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    transform: translateX(-1.5px);
+}
+
+.timetable-reorder-indicator.is-y {
+    left: 0;
+    right: 0;
+    height: 3px;
+    transform: translateY(-1.5px);
+}
+
+.timetable-reorder-preview {
+    position: fixed;
+    z-index: 2147483647;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    max-width: 360px;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--card-bg) 72%, transparent);
+    color: var(--text-color);
+    box-shadow: 0 12px 28px rgba(var(--ink-rgb), 0.22);
+    font-weight: 800;
+    opacity: 0.58;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    backdrop-filter: blur(2px);
+}
+
+.timetable-reorder-preview.is-col {
+    justify-content: center;
+}
+
+.timetable-ctx-menu {
+    position: fixed;
+    z-index: 2147483647;
+    min-width: 118px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.16);
+    font-size: 13px;
+}
+
+html.dark-mode .timetable-ctx-menu,
+body.dark-mode .timetable-ctx-menu {
+    background: #25294c;
+}
+
+.timetable-ctx-menu button {
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-color);
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+}
+
+.timetable-ctx-menu button.timetable-ctx-insert-action {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.timetable-ctx-insert-action input[type="number"] {
+    width: 42px;
+    padding: 2px 5px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    outline: none;
+    background: var(--input-bg);
+    color: var(--text-color);
+    font: inherit;
+    text-align: center;
+}
+
+.timetable-ctx-insert-action input[type="number"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color) 18%, transparent);
+}
+
+.timetable-ctx-menu button:hover {
+    background: var(--hover-bg);
+    color: var(--ink);
+}
+
+.timetable-ctx-menu button.is-danger {
+    color: #EE6A74;
+}
+
+.timetable-ctx-menu button.is-danger:hover {
+    color: #EE6A74;
+    background: color-mix(in srgb, #EE6A74 12%, transparent);
+}
+
+.timetable-bar {
+    position: absolute;
+    top: 50%;
+    height: 24px;
+    transform: translateY(-50%);
+    border-radius: 999px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 18px;
+    box-sizing: border-box;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: visible;
+    cursor: grab;
+    user-select: none;
+    z-index: 3;
+    border: 1.5px solid transparent;
+    transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s, background 0.18s, opacity 0.15s ease;
+}
+
+.timetable-bar:hover,
+.timetable-bar.is-overlay-open {
+    z-index: 2147483646;
+    transform: translateY(calc(-50% - 2px));
+    box-shadow: 0 8px 22px rgba(var(--ink-rgb), 0.18);
+}
+
+html.dark-mode .timetable-bar:hover,
+body.dark-mode .timetable-bar:hover,
+html.dark-mode .timetable-bar.is-overlay-open,
+body.dark-mode .timetable-bar.is-overlay-open {
+    box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.28);
+}
+
+.timetable-bar.is-dragging {
+    cursor: grabbing;
+    opacity: 0.55;
+}
+
+.timetable-bar-text-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.timetable-container.is-vertical .timetable-bar-text-wrap {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.timetable-bar-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 15px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #f1f5f9;              /* 固定浅灰底，与节点状态标签一致，不被甘特条背景影响 */
+    border: 1px solid rgba(0, 0, 0, 0.10);
+    color: inherit;                    /* 状态色由 JSX 内联提供 */
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.timetable-bar-status-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.timetable-bar-text {
+    min-width: 0;
+    max-width: 100%;
+    width: auto;
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    outline: none;
+    pointer-events: auto;
+    border-radius: 5px;
+    padding: 1px 3px;
+    box-sizing: border-box;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.timetable-container.is-vertical .timetable-bar-text {
+    flex: 0 1 auto;
+    line-height: 1.2;
+}
+
+.timetable-bar-text:focus {
+    background: transparent;
+    box-shadow: none;
+    cursor: text;
+}
+
+.timetable-bar-text:empty::before {
+    content: attr(data-placeholder);
+    opacity: 0.72;
+}
+
+.timetable-bar-handle {
+    position: absolute;
+    top: 3px;
+    width: 10px;
+    height: 18px;
+    border-radius: 999px;
+    background: transparent;
+    cursor: ew-resize;
+}
+
+.timetable-bar-handle.is-start {
+    left: 5px;
+}
+
+.timetable-bar-handle.is-end {
+    right: 5px;
+}
+
+.timetable-container.is-vertical {
+    flex-direction: column;
+    overflow: visible;
+}
+
+.timetable-top-row {
+    display: flex;
+    border-bottom: 1px solid var(--ink);
+    background: var(--input-bg);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+    overflow: visible;
+}
+
+.timetable-top-corner {
+    height: 40px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--ink);
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    box-sizing: border-box;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.timetable-task-header {
+    height: 40px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    background: var(--input-bg);
+    overflow: visible;
+}
+
+.timetable-container.is-vertical .timetable-task-header .timetable-name-edit {
+    align-items: center;
+    justify-content: center;
+}
+
+
+.timetable-v-body {
+    display: flex;
+    align-items: flex-start;
+}
+
+.timetable-stage-col {
+    flex-shrink: 0;
+    border-right: 1px solid var(--ink);
+    background: var(--input-bg);
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+}
+
+.timetable-stage-header-column {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    position: relative;
+    overflow: visible;
+}
+
+.timetable-stage-row-overlay {
+    position: absolute;
+    left: 0;
+    z-index: 12;
+    pointer-events: none;
+}
+
+.timetable-stage-row-overlay .timetable-reorder-handle {
+    pointer-events: auto;
+}
+
+.timetable-container.is-vertical .timetable-stage-row-overlay .timetable-reorder-handle.is-col {
+    left: -7px;
+    top: 50%;
+    width: 6px;
+    height: 34px;
+    transform: translateY(-50%);
+}
+
+.timetable-container.is-vertical .timetable-stage-row-overlay:hover .timetable-reorder-handle.is-col {
+    opacity: 0.62;
+}
+
+.timetable-container.is-vertical .timetable-stage-row-overlay .timetable-reorder-handle.is-col:hover {
+    transform: translateY(-50%) scale(1.12);
+}
+
+.timetable-stage-name {
+    border-bottom: 1px solid var(--ink);
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+.timetable-stage-header-cell {
+    flex-shrink: 0;
+    border-right: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    position: relative;
+    overflow: visible;
+    padding: 0 10px;
+}
+
+.timetable-stage-header-cell.is-selected::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.timetable-stage-header-cell.is-merge-placeholder {
+    visibility: hidden;
+    padding: 0;
+    border-right: none;
+    pointer-events: none;
+}
+
+.timetable-stage-name:last-child,
+.timetable-v-cell:last-child {
+    border-bottom: none;
+}
+
+.timetable-stage-name:last-child {
+    border-bottom-left-radius: 12px;
+}
+
+.timetable-v-grid {
+    position: relative;
+    flex-shrink: 0;
+    overflow: visible;
+    background: var(--card-bg);
+    align-self: flex-start;
+}
+
+.timetable-v-task-track {
+    position: absolute;
+    top: 0;
+    overflow: visible;
+    border-right: 1px solid var(--ink);
+    box-sizing: border-box;
+}
+
+.timetable-v-cell {
+    position: relative;
+    border-bottom: 1px solid var(--ink);
+    box-sizing: border-box;
+    background: var(--card-bg);
+}
+
+/* 纵向布局四角圆角（仅作用于 is-vertical，不影响横向） */
+.timetable-container.is-vertical .timetable-top-corner {
+    border-top-left-radius: 14px;
+}
+.timetable-container.is-vertical .timetable-top-row > .timetable-task-header:last-child {
+    border-top-right-radius: 14px;
+}
+.timetable-container.is-vertical .timetable-stage-col {
+    border-bottom-left-radius: 14px;
+    overflow: hidden;
+}
+.timetable-container.is-vertical .timetable-stage-col > .timetable-stage-header-column:last-child {
+    border-bottom-left-radius: 14px;
+}
+.timetable-container.is-vertical .timetable-v-grid {
+    border-bottom-right-radius: 14px;
+    overflow: hidden;
+}
+.timetable-container.is-vertical .timetable-v-grid > .timetable-v-task-track:last-child {
+    border-bottom-right-radius: 14px;
+}
+/* 圆角处隐藏选中遮罩矩形，避免溢出圆角 */
+.timetable-container.is-vertical .timetable-top-row > .timetable-task-header:last-child::after,
+.timetable-container.is-vertical .timetable-stage-col > .timetable-stage-header-column:last-child::after,
+.timetable-container.is-vertical .timetable-v-grid > .timetable-v-task-track:last-child::after {
+    content: none;
+}
+
+.timetable-add-placeholder {
+    display: none;
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 1px dashed rgba(var(--ink-rgb), 0.28);
+    border-radius: 999px;
+    background: rgba(var(--ink-rgb), 0.04);
+    color: rgba(var(--ink-rgb), 0.38);
+    font-size: 8px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.timetable-cell:hover .timetable-add-placeholder,
+.timetable-v-cell:hover .timetable-add-placeholder {
+    display: flex;
+    pointer-events: auto;
+}
+
+.timetable-add-placeholder:hover {
+    border-color: rgba(var(--ink-rgb), 0.55);
+    background: rgba(var(--ink-rgb), 0.05);
+    color: rgba(var(--ink-rgb), 0.7);
+}
+
+.timetable-add-placeholder.is-vertical {
+    left: 50%;
+    right: auto;
+    top: 8px;
+    bottom: 8px;
+    transform: translateX(-50%);
+    width: 32px;
+    height: auto;
+    min-height: 48px;
+    border-radius: 999px;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    padding: 10px 4px;
+}
+
+.timetable-container.is-vertical .timetable-bar {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    min-height: 24px;
+    transform: none;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    writing-mode: horizontal-tb;
+    padding: 8px 4px;
+    white-space: normal;
+    word-break: break-word;
+    text-align: center;
+    height: auto;
+}
+
+.timetable-container.is-vertical .timetable-bar:hover,
+.timetable-container.is-vertical .timetable-bar.is-overlay-open {
+    transform: translateY(-2px);
+}
+
+.timetable-bar-actions {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    display: none;
+    gap: 5px;
+    z-index: 2147483647;
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+    white-space: nowrap;
+}
+
+.timetable-bar:hover .timetable-bar-actions,
+.timetable-bar.is-selected .timetable-bar-actions,
+.timetable-bar.is-overlay-open .timetable-bar-actions,
+.timetable-bar-actions:hover {
+    display: flex;
+}
+
+.timetable-container.is-vertical .timetable-bar-actions {
+    top: -10px;
+    right: -10px;
+    left: auto;
+    transform: none;
+}
+
+/* 纵向布局：状态标签在甘特条内部，圆点在上、文字竖排在下（对应横向时圆点左、文字右） */
+.timetable-container.is-vertical .timetable-bar-status {
+    height: auto;
+    min-height: 18px;
+    padding: 3px 4px;
+    writing-mode: horizontal-tb;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    align-self: center;
+    flex-shrink: 0;
+}
+.timetable-container.is-vertical .timetable-bar-status-label {
+    writing-mode: vertical-lr;
+    text-orientation: mixed;
+    line-height: 1;
+    font-size: 10px;
+    font-weight: 700;
+}
+.timetable-container.is-vertical .timetable-bar-status-dot {
+    width: 5px;
+    height: 5px;
+    aspect-ratio: 1;
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+    border-radius: 50%;
+    margin: 0 auto;
+    flex-shrink: 0;
+}
+
+.timetable-node-popover,
+.timetable-node-toolbar,
+.timetable-line-style-toolbar {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2147483647;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+    padding: 2px 4px;
+    display: flex;
+    gap: 0;
+    align-items: center;
+    white-space: nowrap;
+    user-select: none;
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+}
+
+.timetable-container.is-vertical .timetable-node-popover,
+.timetable-container.is-vertical .timetable-node-toolbar {
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.timetable-style-row,
+.timetable-style-color-field {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.timetable-style-row > span,
+.timetable-style-color-field {
+    color: var(--text-secondary);
+}
+
+.timetable-style-swatch {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    border: 1.5px solid rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.timetable-style-swatch span {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom right, transparent calc(50% - 0.8px), #e74c3c, #e74c3c calc(50% + 0.8px), transparent calc(50% + 1.6px));
+}
+
+.timetable-style-row button:not(.timetable-style-swatch) {
+    padding: 3px 7px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background: transparent;
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.timetable-style-row button.active {
+    border-color: var(--primary-color);
+    background: var(--active-bg);
+    color: var(--primary-color);
+}
+
+.timetable-style-color-field input {
+    width: 28px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.timetable-container.is-vertical .timetable-bar-handle {
+    left: 3px;
+    right: 3px;
+    width: auto;
+    height: 8px;
+    cursor: ns-resize;
+}
+
+.timetable-container.is-vertical .timetable-bar-handle.is-start {
+    top: 5px;
+}
+
+.timetable-container.is-vertical .timetable-bar-handle.is-end {
+    top: auto;
+    bottom: 5px;
+}
+
+.gp-schedule-table-wrap {
+    width: calc(100vw - 280px);
+    max-width: calc(100vw - 280px);
+    height: calc(100vh - 140px);
+    min-height: 360px;
+    overflow: auto;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    background: var(--card-bg);
+    box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.08);
+}
+
+/* ===== 月历网格视图（外观与甘特图容器一致） ===== */
+.gp-cal-wrap {
+    position: relative;
+    width: calc(100vw - 280px);
+    max-width: calc(100vw - 280px);
+    height: calc(100vh - 140px);
+    min-height: 360px;
+    overflow: auto;
+    border: none;
+    border-radius: 14px;
+    background: var(--card-bg);
+    box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.08);
+    isolation: isolate;
+    padding: 18px;
+}
+
+.gp-cal-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    pointer-events: none;
+    z-index: 2147483645;
+}
+
+/* ===== 月历网格视图（flex 网格，外观与甘特图一致） ===== */
+.gp-cal-grid {
+    display: flex;
+    flex-direction: column;
+    color: var(--text-color);
+    font-size: 13px;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.gp-cal-corner-row {
+    display: flex;
+    flex-direction: row;
+    border-bottom: 2px solid var(--ink);
+}
+
+.gp-cal-corner {
+    background: var(--input-bg);
+    width: 44px;
+    min-width: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: stretch;
+    border-right: 2px solid var(--ink);
+    text-align: center;
+}
+
+.gp-cal-grid-body {
+    display: flex;
+    flex-direction: row;
+}
+
+.gp-cal-rowhead-col {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    border-right: 2px solid var(--ink);
+}
+
+.gp-cal-cells {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.gp-cal-cell-row {
+    display: flex;
+    flex-direction: row;
+    border-bottom: 1px solid var(--border-color);
+}
+.gp-cal-cell-row:last-child {
+    border-bottom: none;
+}
+
+.gp-cal-top-header {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    flex: 1;
+    min-width: 120px;
+    background: var(--input-bg);
+    border-right: 1px solid var(--border-color);
+}
+
+.gp-cal-rowhead {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    min-height: 48px;
+    background: var(--input-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.gp-cal-cell-box {
+    flex: 1;
+    min-width: 120px;
+    min-height: 48px;
+    border-right: 1px solid var(--border-color);
+    background: var(--card-bg);
+}
+
+/* 纵向布局：行列互换后的视觉对齐 */
+.gp-cal-grid-vertical .gp-cal-top-header { border-right: 1px solid var(--border-color); }
+.gp-cal-grid-vertical .gp-cal-cell-box { min-width: 120px; }
+
+/* 自适应 + 按钮 */
+.gp-cal-add-btn {
+    border: none;
+    background: rgba(var(--ink-rgb), 0.06);
+    color: var(--text-secondary);
+    border-radius: 6px;
+    width: 22px;
+    height: 22px;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    align-self: center;
+    margin: 0 4px;
+    transition: background 0.15s, color 0.15s;
+}
+.gp-cal-add-btn:hover {
+    color: var(--primary-color);
+    background: rgba(var(--primary-color-rgb), 0.16);
+}
+.gp-cal-add-row-end {
+    align-self: stretch;
+    width: auto;
+    height: 30px;
+    margin: 4px 6px;
+    font-size: 16px;
+}
+
+.gp-cal-orient-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    line-height: 1;
+}
+.gp-cal-orient-btn:hover {
+    color: var(--primary-color);
+}
+
+.gp-cal-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--input-bg);
+    padding: 7px 8px;
+    flex: 1;
+    min-width: 0;
+}
+.gp-cal-header-text {
+    outline: none;
+    flex: 1;
+    min-height: 20px;
+    font-weight: 800;
+    color: var(--text-color);
+    word-break: break-all;
+}
+.gp-cal-header-text:empty::before {
+    content: attr(data-placeholder);
+    color: var(--text-secondary);
+    opacity: 0.5;
+    font-weight: 600;
+}
+.gp-cal-header-remove {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+.gp-cal-header:hover .gp-cal-header-remove {
+    opacity: 1;
+}
+.gp-cal-header-remove:hover {
+    color: var(--accent-color);
+}
+
+.gp-cal-rowhead .gp-cal-header {
+    min-width: 90px;
+    background: var(--input-bg);
+}
+
+.gp-cal-cell {
+    padding: 6px;
+    min-width: 130px;
+    min-height: 48px;
+    display: flex;
+    padding: 6px;
+    min-width: 130px;
+    min-height: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--card-bg);
+}
+
+.gp-cal-node {
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--text-secondary);
+    border-radius: 6px;
+    padding: 5px 7px;
+    background: var(--input-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.gp-cal-node-text {
+    outline: none;
+    min-height: 18px;
+    font-size: 12.5px;
+    color: var(--text-color);
+    word-break: break-all;
+    white-space: pre-wrap;
+}
+.gp-cal-node-text:empty::before {
+    content: attr(data-placeholder);
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+.gp-cal-node-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.gp-cal-node-status {
+    border: 1px solid currentColor;
+    background: transparent;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    line-height: 1.5;
+}
+.gp-cal-node-remove {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+    margin-left: auto;
+}
+.gp-cal-node-remove:hover {
+    color: var(--accent-color);
+}
+
+/* 选中甘特条 → 下方关联任务浮层（对齐思维导图选中节点浮层） */
+.timetable-bar.is-selected {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(149, 152, 158, 0.4), 0 8px 10px rgba(168, 173, 181, 0.3);
+    z-index: 2147483646;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 横向布局：条用 top:50% + translateY(-50%) 居中，选中需保留居中位移再叠加 scale */
+.timetable-bar.is-selected {
+    transform: translateY(calc(-50% - 2px)) scale(1.05);
+}
+
+body.dark-mode .timetable-bar.is-selected {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95), 0 0 22px rgba(255, 255, 255, 0.55), 0 8px 25px rgba(255, 255, 255, 0.35);
+}
+
+.timetable-bar-task-popover {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(var(--ink-rgb), 0.22);
+    z-index: 30;
+    overflow: hidden;
+}
+
+.timetable-bar-task-popover-title {
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.timetable-bar-task-popover-list {
+    padding: 4px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.timetable-bar-task-popover-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-color);
+}
+
+.timetable-bar-task-popover-item:hover {
+    background: var(--hover-bg);
+    color: var(--ink);
+}
+
+.timetable-bar-task-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 2px solid var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.timetable-bar-task-dot.is-done {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.timetable-bar-task-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.timetable-bar-task-popover-more {
